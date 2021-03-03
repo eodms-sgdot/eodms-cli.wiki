@@ -1,5 +1,3 @@
-Search, Order and Download Imagery - eodms-orderdownload.py
-===========================================================
 <!-- TOC -->
 - [How It Works](#how-it-works)
   - [Options](#options)
