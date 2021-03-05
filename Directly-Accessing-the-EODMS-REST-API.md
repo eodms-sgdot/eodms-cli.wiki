@@ -118,9 +118,6 @@
     - [Example 5 - Radarsat-1 Images Intersecting AOI](#example-5---radarsat-1-images-intersecting-aoi)
     - [Example 6 - RCM Images with Specific Incidence Angles](#example-6---rcm-images-with-specific-incidence-angles)
 
-<!-- End of TOC -->
-The information in this document is based on the Web Enterprise Suite (WES) Services Specification document.
-
 The EODMS exposes an HTTP/HTTPS application programming interface (API) for third-party application developers to make use of its services. This interface is based on REST (REpresentational State Transfer) principles, a fundamental paradigm of the World Wide Web. Selected WES services are exposed as "resources", each with a small set of well-defined operations that can be performed on them, typically: create; retrieve; update; and, delete. Resource representations reference other resources using URLs in the same way that traditional hypertext documents reference other documents.
 
 **NOTE**: Using the RAPI requires an EODMS account.
