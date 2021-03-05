@@ -1,3 +1,4 @@
+## Table of Contents
 - [REST API (RAPI) Documentation](#rest-api-rapi-documentation)
   - [RAPI - Metadata](#rapi---metadata)
     - [URL](#url)
