@@ -1,5 +1,3 @@
-The EODMS exposes an HTTP/HTTPS application programming interface (API) for third-party application developers to make use of its services. This interface is based on REST (REpresentational State Transfer) principles, a fundamental paradigm of the World Wide Web. Selected services are exposed as "resources", each with a small set of well-defined operations that can be performed on them, typically: create; retrieve; update; and, delete. Resource representations reference other resources using URLs in the same way that traditional hypertext documents reference other documents.
-
 - [REST API (RAPI) Documentation](#rest-api-rapi-documentation)
   - [RAPI - Metadata](#rapi---metadata)
     - [URL](#url)
@@ -113,12 +111,17 @@ The EODMS exposes an HTTP/HTTPS application programming interface (API) for thir
     - [Order Statuses](#order-statuses)
 - [RAPI Examples](#rapi-examples)
   - [Query Examples](#query-examples)
-    - [Example 1](#example-1)
-    - [Example 2](#example-2)
-    - [Example 3](#example-3)
-    - [Example 4](#example-4)
-    - [Example 5](#example-5)
-    - [Example 6](#example-6)
+    - [Example 1 - First 20 RCM Images](#example-1---first-20-rcm-images)
+    - [Example 2 - Air Photo](#example-2---air-photo)
+    - [Example 3 - RCM Images within Dates](#example-3---rcm-images-within-dates)
+    - [Example 4 - RCM Images Intersecting AOI](#example-4---rcm-images-intersecting-aoi)
+    - [Example 5 - Radarsat-1 Images Intersecting AOI](#example-5---radarsat-1-images-intersecting-aoi)
+    - [Example 6 - RCM Images with Specific Incidence Angles](#example-6---rcm-images-with-specific-incidence-angles)
+
+<!-- End of TOC -->
+The information in this document is based on the Web Enterprise Suite (WES) Services Specification document.
+
+The EODMS exposes an HTTP/HTTPS application programming interface (API) for third-party application developers to make use of its services. This interface is based on REST (REpresentational State Transfer) principles, a fundamental paradigm of the World Wide Web. Selected WES services are exposed as "resources", each with a small set of well-defined operations that can be performed on them, typically: create; retrieve; update; and, delete. Resource representations reference other resources using URLs in the same way that traditional hypertext documents reference other documents.
 
 **NOTE**: Using the RAPI requires an EODMS account.
 
@@ -1199,6 +1202,13 @@ The geometry operators are CONTAINS, CONTAINED BY, CROSSES, DISJOINT WITH, INTER
 
 Additionally, the BETWEEN clause from traditional SQL may be used with numeric and timestamp operands, and the IN clause may be used with numeric operands.
 
+### Wildcards
+
+| Symbol | Description                        | Example                                  |
+|--------|------------------------------------|------------------------------------------|
+| %      | Represents zero or more characters | ```ha%``` finds ha, has, had, have, etc. |
+| _      | Represents a single character      | ```s_t``` finds sat and sit              |
+
 ### Expression Language Examples
 
 See [Examples Section](#rapi-examples) for practical RAPI examples using the Expression Language.
@@ -1230,7 +1240,7 @@ Below is a list of possible Order Statuses (although each collection can have it
 
 ## Query Examples
 
-### Example 1
+### Example 1 - First 20 RCM Images
 
 Get the first 20 records in the RCMImageProducts collection in JSON format:
 
@@ -1257,7 +1267,7 @@ Get the first 20 records in the RCMImageProducts collection in JSON format:
 	</tr>
 </table>
 	
-### Example 2
+### Example 2 - Air Photo
 
 Retrieves the information for air photos intersecting a specific polygon:
 	
@@ -1284,7 +1294,7 @@ Retrieves the information for air photos intersecting a specific polygon:
 	</tr>
 </table>
 	
-### Example 3
+### Example 3 - RCM Images within Dates
 
 Search for a set of RCM images that were acquired in a date range:
 	
@@ -1316,7 +1326,7 @@ Search for a set of RCM images that were acquired in a date range:
 	</tr>
 </table>
 
-### Example 4
+### Example 4 - RCM Images Intersecting AOI
 
 Search for a set of RCM images that intersect an AOI and within a given date range:
 
@@ -1348,7 +1358,7 @@ Search for a set of RCM images that intersect an AOI and within a given date ran
 	</tr>
 </table>
 
-### Example 5
+### Example 5 - Radarsat-1 Images Intersecting AOI
 
 Search for a set of Radarsat-1 images with geometry field that intersects an AOI with a given date range:
 
@@ -1385,7 +1395,7 @@ Search for a set of Radarsat-1 images with geometry field that intersects an AOI
 	</tr>
 </table>
 
-### Example 6
+### Example 6 - RCM Images with Specific Incidence Angles
 
 Search for images with a given incidence angle range:
 
