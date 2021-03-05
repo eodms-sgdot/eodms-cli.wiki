@@ -1,4 +1,4 @@
-<!-- TOC -->
+## Table of Contents
 - [How It Works](#how-it-works)
   - [Options](#options)
   - [Input File](#input-file)
@@ -17,8 +17,6 @@
 - [Help Example](#help-example)
 - [config.ini File](#configini-file)
 - [Contact](#contact)
-
-<!-- End of TOC -->
 
 ## How It Works
 
