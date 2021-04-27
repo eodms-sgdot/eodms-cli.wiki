@@ -305,6 +305,7 @@ GET https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search
 | *query*       | This is an optional Metadata Expression Language query (see [Metadata Expression Language](#metadata-expression-language)). |
 | *resultField* | This parameter may be specified zero or more times to request that additional metadata fields be included in the result set. A certain standard set of fields is always produced; these ones are in addition.<br><br>As an alternative to specifying *resultField* multiple times, the REST API supports a comma-separated list of properties on one *resultField* parameter. |
 | *resultProp*  | This parameter may be specified zero or more times to request that additional metadata fields (any that have the given properties on them) be included in the result set. A certain standard set of fields is always produced; these ones are in addition.<br><br>As an alternative to specifying *resultProp* multiple times, the REST API supports a comma-separated list of properties on one *resultProp* parameter. |
+| *firstResult* | This value will set the starting point of the search query. The default is 1. |
 | *maxResults*  | The maximum number of results that can be retrieved as a result of the query. The default is 20. |
 | *block*       | "true" if the request should wait for the requested number of results to become available before returning, otherwise "false" (default "true"). |
 | *format*      | One of "json", "atom", "rss", "kml", "xml", or "html", requesting that search results be retrieved in the corresponding format. |
