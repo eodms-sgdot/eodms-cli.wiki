@@ -689,7 +689,7 @@ The Content-Type of the request must be ```application/json```, and the request 
 			<i>destinations</i>
 		</td>
 		<td>
-			This is the JSON representation of an array of order destinations, each formatted as per Section <a href="./EODMS_Services_Guide.md#order-destination-json">Order Destination JSON</a>.<br>Entries marked "server to client only" should not be supplied.
+			This is the JSON representation of an array of order destinations, each formatted as per Section <a href="#order-destination-json">Order Destination JSON</a>.<br>Entries marked "server to client only" should not be supplied.
 		</td>
 	</tr>
 	<tr>
