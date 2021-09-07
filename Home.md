@@ -6,14 +6,14 @@ The **eodms_orderdownload** Python script provides a command-line interface to s
 
 ## Script Documentation
 
-- [How It Works](How-It-Works.md)
+- [How It Works](How-It-Works)
 - Usage:
-	- [Option 1](Option-1.md) - Search, order and download Images using AOI
-	- [Option 2](Option-2.md) - Order & download images using EODMS UI search results
-	- [Option 3](Option-3.md) - Download existing orders using a CSV file from a previous order/download process
-	- [Option 4](Option-4.md) - Run only a search based on an AOI and input parameters
-- [Script Parameters](Script-Parameters.md)
-- [Config File](Config-File.md)
+	- [Option 1](Option-1) - Search, order and download Images using AOI
+	- [Option 2](Option-2) - Order & download images using EODMS UI search results
+	- [Option 3](Option-3) - Download existing orders using a CSV file from a previous order/download process
+	- [Option 4](Option-4) - Run only a search based on an AOI and input parameters
+- [Script Parameters](Script-Parameters)
+- [Config File](Config-File)
 
 ## Direct RAPI Access
 
