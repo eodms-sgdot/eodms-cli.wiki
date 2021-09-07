@@ -1,0 +1,358 @@
+## Script Parameters
+
+The script can be run on its own or with a batch file containing specific parameters. Any parameters you do not specify will be prompted during the script.
+
+Here is a quick list of parameters for the script:
+
+| Parameter                                         | Flags                  | Description                                                                                    |
+|---------------------------------------------------|------------------------|------------------------------------------------------------------------------------------------|
+| [Username](#username--password)                   | ```-u --username```    | The username of the EODMS account used for authentication.                                     |
+| [Password](#username--password)                   | ```-p --password```    | The password of the EODMS account used for authentication.                                     |
+| [Process](#process)                               | ```-r --process```     | The type of process to run.                                                                    |
+| [Input File](#input-file)                         | ```-i --input```       | The input file.                                                                                |
+| [Collections](#collections)                       | ```-c --collections``` | The collection of the images being ordered.                                                    |
+| [Filters](#filters)                               | ```-f --filters```     | Used to set available filters to narrow image search results for ordering/downloading.         |
+| [Date Range](#date-range)                         | ```-d --dates```       | The date range for the query.                                                                  |
+| [Maximums](#maximums)                             | ```-m --maximum```     | The maximum number of images to order and download and the maximum number of images per order. |
+| [Output Geospatial File](#output-geospatial-file) | ```-o --output```      | The output file path containing the results in a geospatial format.                            |
+| [Priority Level](#priority-level)                 | ```-l --priority```    | The priority level for the orders.                                                             |
+| [Help](#help)                                     | ```-h --help```        | Shows help for the eodms_orderdownload script.                                                 |
+
+### Username & Password
+
+The username & password from an EODMS account.
+
+#### Syntax example 
+
+```-u eodms_username -p eodms_password```
+
+> **NOTE**: Using either of these parameters will bypass the "username" and "password" values in the [config.ini file](Config.md).
+
+### Process
+
+The process which the script will run. The options are:
+
+| Option              | Description                                                                                                                       |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| ```full```          | Option 1 - Search, order & download images using an AOI.                                                                          |
+| ```order_csv```     | Option 2 - Order & download images using EODMS UI search results (CSV file).                                                      |
+| ```download_only``` | Option 3 - Download existing orders using a CSV file from a previous order/download process (files found under "results" folder). |
+| ```search_only```   | Option 4 - Conducts a search on the RAPI using an AOI and input parameters. No ordering or downloading will occur.                |
+
+#### Syntax example 
+
+```-r search_only```
+
+### Input File
+
+The input file with either an relative or absolute path.
+
+Depending on the process, the input file can be:
+	
+- Options 1 & 4: An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).
+- Option 2: A CSV file from the EODMS UI.
+- Option 3: A CSV results file from a previous session of this script.
+
+#### Syntax example
+
+```-i /root/eodms-rapi-orderdownload/aoi.geojson```
+
+### Collections
+
+The collection of the images being ordered.
+
+- Separate multiple collections with a comma.
+- Use either the collection title, ID or part of the ID
+  Examples for RCM:
+  Collection Name: "RCM Image Products",
+  Collection ID: RCMImageProducts or
+  Part of ID:RCM (make sure you use a part of the ID that is unique to the collection)
+- If you use the collection title, surround the title with double-quotes (ex: "RCM Image Products","RADARSAT-1 Open Data Products")
+- For a list of available collections for your account, go to https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/collections.
+
+#### Syntax example
+
+```-c "RCMImageProducts","RADARSAT-1 Open Data Products"```
+
+### Filters
+
+Filters (also known as [Data Options](https://wiki.gccollab.ca/EODMS_How-To_Guide#How_do_I_narrow_my_search_by_time,_dataset,_and_data_options?) in the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html)) are used to narrow your image search results.
+
+The proper format for each filter is:
+
+```[<collection_id>.]<field_id><operator><value>[|<value>]```
+
+where: 
+
+<table>
+	<tr>
+		<td><code>&lt;collection_id&gt;</code></td>
+		<td>
+			The collection ID (not name/title) for one of the collections specified with the <code>collections</code> parameter mentioned above. (For RCM Images, you can use <code>RCM</code> instead of <code>RCMImageProducts</code>.)<br>
+			You don't need to specify the collection ID if you're entering filters in the command-prompt or if you only specify one collection in a command-line syntax.
+		</td>
+	</tr>
+	<tr>
+		<td><code>&lt;field_id&gt;</code></td>
+		<td>
+			The field ID for the filter entry. See below for a <a href="#list-of-fields">list of available fields</a> for select collections.
+		</td>
+	</tr>
+	<tr>
+		<td><code>&lt;operator&gt;</code></td>
+		<td>
+			The operator can be the following:
+			<code>=</code>, 
+			<code><></code>, 
+			<code><</code>, 
+			<code><=</code>, 
+			<code>></code>, 
+			<code>>=</code>, 
+			<code>LIKE</code>, 
+			<code>STARTS WITH</code>, 
+			<code>ENDS WITH</code>
+		</td>
+	</tr>
+	<tr>
+		<td><code>&lt;value&gt;</code></td>
+		<td>
+			The value used to filter the search results. You can specify multiple values with each value separated with a vertical line <code>|</code>.<br><br>
+			The following wildcards can be used in filters:
+			<table>
+				<tr>
+					<td style="text-align: center;">
+						<b>Symbol</b>
+					</td>
+					<td style="text-align: center;">
+						<b>Description</b>
+					</td>
+					<td style="text-align: center;">
+						<b>Example</b>
+					</td>
+				</tr>
+				<tr>
+					<td><code>%</code></td>
+					<td>Represents zero or more characters</td>
+					<td><code>ha%</code> finds ha, has, had, have, etc.</td>
+				</tr>
+			    <tr>
+					<td><code>_</code></td>
+					<td>Represents a single character</td>
+					<td><code>s_t</code> finds sat and sit</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+
+When entering multiple filters, separate each filter entry with a comma. Also when entering filters in the command-line, surround them with double-quotes.
+
+When prompted in the script for filters, you can enter "? \<field_id\>" to see a list of choices for the particular filter. For example, to see the available choices for the 'LUT_Applied' for RCM, enter ```? lut_applied``` when prompted for filters.
+
+#### Syntax Examples
+
+For a single collection:
+
+```-f "BEAM_MNEMONIC=16M11|16M13,INCIDENCE_ANGLE>=43"```
+
+For 2 collections, RCM and Radarsat-1: 
+
+```-f "RCM.BEAM_MNEMONIC=16M11|16M13,RCM.INCIDENCE_ANGLE=43,Radarsat1.BEAM_MNEMONIC=EH1"```
+
+#### List of Fields
+
+RCM Image Products
+
+| Filter Name               | Filter ID                 | Examples                                        |
+|---------------------------|---------------------------|-------------------------------------------------|
+| Orbit Direction           | ORBIT_DIRECTION           | ```[RCM.]ORBIT_DIRECTION=Descending```          |
+| Incidence Angle           | INCIDENCE_ANGLE           | NOTE: The Incidence Angle can be a single value or a range separated with a dash.<br>```[RCM.]INCIDENCE_ANGLE=35-43``` |
+| Beam Mnemonic             | BEAM_MNEMONIC             | ```[RCM.]BEAM_MNEMONIC=16M11```                 |
+| Beam Mode Qualifier       | BEAM_MODE_QUALIFIER       | ```[RCM.]BEAM_MODE_QUALIFIER=Calibration```     | 
+| Downlink segment ID       | DOWNLINK_SEGMENT_ID       | ```[RCM.]DOWNLINK_SEGMENT_ID=1737972_1806750``` |
+| LUT Applied               | LUT_Applied               | ```[RCM.]LUT_Applied=Unity-sigma```             |
+| Open Data                 | OPEN_DATA                 | ```[RCM.]OPEN_DATA=false```                     |
+| Polarization              | POLARIZATION              | ```[RCM.]POLARIZATION=HH```                     |
+| Product Format            | PRODUCT_FORMAT            | ```[RCM.]PRODUCT_FORMAT=NITF21```               |
+| Product Type              | PRODUCT_TYPE              | ```[RCM.]PRODUCT_TYPE=GRD```                    |
+| Relative Orbit            | RELATIVE_ORBIT            | ```[RCM.]RELATIVE_ORBIT=14```                   |
+| Within Orbital Tube       | WITHIN_ORBIT_TUBE         | ```[RCM.]WITHIN_ORBIT_TUBE=true```              |
+| Order Key                 | ORDER_KEY                 | ```[RCM.]ORDER_KEY=RCM1_OK1363978_PK1471707_1_SC50MB_20210126_210951_HH_HV_GRD``` |
+| Sequence Id               | SEQUENCE_ID               | ```[RCM.]SEQUENCE_ID=8092382```                 |
+| Special Handling Required | SPECIAL_HANDLING_REQUIRED | ```[RCM.]SPECIAL_HANDLING_REQUIRED=true```      |
+
+Radarsat-1
+
+| Filter Name     | Filter ID       | Examples                                     |
+|-----------------|-----------------|----------------------------------------------|
+| Orbit Direction | ORBIT_DIRECTION | ```[Radarsat1.]ORBIT_DIRECTION=Descending``` |
+| Pixel Spacing   | PIXEL_SPACING   | NOTE: The Pixel Spacing can be a single value or a range separated with a dash.<br>```[Radarsat1.]PIXEL_SPACING=10-20```         |
+| Incidence Angle | INCIDENCE_ANGLE | NOTE: The Incidence Angle can be a single value or a range separated with a dash.<br>```[Radarsat1.]INCIDENCE_ANGLE=35-43```      |
+| Beam Mnemonic   | BEAM_MNEMONIC   | ```[Radarsat1.]BEAM_MNEMONIC=EH6```          |
+| Orbit           | ORBIT           | NOTE: The Orbit can be a single value or a range separated with a dash.<br>```[Radarsat1.]ORBIT=90522.0```              |
+
+Radarsat-2
+
+| Filter Name           | Filter ID             | Examples                                     |
+|-----------------------|-----------------------|----------------------------------------------|
+| Orbit Direction       | ORBIT_DIRECTION       | ```[Radarsat2.]ORBIT_DIRECTION=Descending``` |
+| Pixel Spacing         | PIXEL_SPACING         | NOTE: The Pixel Spacing can be a single value or a range separated with a dash.<br>```[Radarsat2.]PIXEL_SPACING=50```           |
+| Incidence Angle       | INCIDENCE_ANGLE       | NOTE: The Incidence Angle can be a single value or a range separated with a dash.<br>```[Radarsat2.]INCIDENCE_ANGLE=35-43```      |
+| Sequence Id           | SEQUENCE_ID           | ```[Radarsat2.]SEQUENCE_ID=8023166```        |
+| Beam Mnemonic         | BEAM_MNEMONIC         | ```[Radarsat2.]BEAM_MNEMONIC=DVWF```         |
+| Look Direction        | LOOK_DIRECTION        | ```[Radarsat2.]LOOK_DIRECTION=Right```       |
+| Transmit Polarization | TRANSMIT_POLARIZATION | ```[Radarsat2.]TRANSMIT_POLARIZATION=H```    |
+| Receive Polarization  | RECEIVE_POLARIZATION  | ```[Radarsat2.]RECEIVE_POLARIZATION=H```     |
+| Image Identification  | IMAGE_ID              | ```[Radarsat2.]IMAGE_ID=869600```            |
+| Relative Orbit        | RELATIVE_ORBIT        | ```[Radarsat2.]RELATIVE_ORBIT=219```         |
+| Order Key             | ORDER_KEY             | ```[Radarsat2.]ORDER_KEY=RS2_OK125836_IK869600_PEK017325182_DVWF_20210101_214521_HH_SCS``` |
+
+National Air Photo Library
+
+| Filter Name  | Filter ID    | Examples                        |
+|--------------|--------------|---------------------------------|
+| Colour       | COLOUR       | ```[NAPL.]COLOUR=Black&White``` |
+| Scale        | SCALE        | NOTE: The Scale can be a single value or a range separated with a dash.<br>```[NAPL.]SCALE=5000-15000``` |
+| Roll         | ROLL         | ```[NAPL.]ROLL=A28554```        |
+| Photo Number | PHOTO_NUMBER | ```[NAPL.]PHOTO_NUMBER=0028```  |
+
+### Date Range
+
+The date range can either be a range or a statement representing a range from the current time.<br>
+
+For a time statement, you can use <code>hour(s)</code>, <code>day(s)</code>, <code>week(s)</code>, <code>month(s)</code> and <code>year(s)</code> (ex: <code>6 days</code> will return results for the last 6 days.)<br>
+
+For a date range, the format is YYYYMMDD and separated by a dash (ex: <code>20201019-20201119</code>). You can have multiple date ranges separated by a comma (ex: <code>20200601-20200701,20201013-20201113</code>).
+
+#### Syntax example 
+
+```-d "24 hours",20201019-20201119```
+
+### Maximums
+
+The maximum number of images to order and download and the maximum number of images per order
+
+The two maximums are separated by a colon (\<total_orders\>:\<total_images_per_order\>).
+
+#### Syntax Examples
+
+```-m 20:10```: 
+
+- The total number of images that will be ordered overall is 20. These 20 images will be divided into 2 orders containing 10 items each.
+
+```-m 150```:
+
+- Only 150 images will be ordered. The maximum number of items per order will be 100 as this is maximum set by the EODMS (so 2 orders will be submitted).
+
+```-m :5```:
+
+- No limit on orders will be set. Each order will be limited to 5 images.
+
+### Output Geospatial File
+
+The output file path which will contain the results of the search in a geospatial format. Can be a relative path or an absolute path.
+
+#### Syntax Example
+
+```-o map_results.geojson```
+
+### Priority Level
+
+The priority level of the orders. Can either be 'Low', 'Medium', 'High' or 'Urgent'. The default is 'Medium'.
+
+#### Syntax Example
+
+```-l low```
+
+### Help
+
+```
+usage: eodms_orderdownload.py [-h] [-u USERNAME] [-p PASSWORD] [-i INPUT]
+                              [-c COLLECTIONS] [-f FILTERS] [-l PRIORITY]
+                              [-d DATES] [-m MAXIMUM] [-r PROCESS] [-o OUTPUT]
+                              [-s]
+
+Search & Order EODMS products.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -u USERNAME, --username USERNAME
+                        The username of the EODMS account used for authentication.
+  -p PASSWORD, --password PASSWORD
+                        The password of the EODMS account used for authentication.
+  -i INPUT, --input INPUT
+                        An input file, can either be an AOI or a CSV file
+                            exported from the EODMS UI. Valid AOI formats are GeoJSON,
+                            KML or Shapefile (Shapefile requires the GDAL Python package).
+  -c COLLECTIONS, --collections COLLECTIONS
+                        The collection of the images being ordered
+                            (separate multiple collections with a comma).
+  -f FILTERS, --filters FILTERS
+                        A list of filters for a specific collection.
+  -l PRIORITY, --priority PRIORITY
+                        The priority level of the order.
+                        One of "Low", "Medium", "High" or "Urgent" (default "Medium").
+  -d DATES, --dates DATES
+                        The date ranges for the search.
+  -m MAXIMUM, --maximum MAXIMUM
+                        The maximum number of images to order and download
+                            and the maximum number of images per order, separated by a colon.
+  -r PROCESS, --process PROCESS
+                        The type of process to run from this list of options:
+                        - full: Search, order & download images using an AOI
+                        - order_csv: Order & download images using EODMS UI search results (CSV file)
+                        - download_only: Download existing orders using a CSV file
+                                from a previous order/download process (files found under "results"
+                                folder)
+                        - search_only: Run only a search based on an AOI and input parameters
+  -o OUTPUT, --output OUTPUT
+                        The output file path containing the results in a geospatial format.
+                        The output parameter can be:
+                        - None (empty): No output will be created (a results CSV file will still be
+                            created in the 'results' folder)
+                        - GeoJSON: The output will be in the GeoJSON format
+                            (use extension .geojson or .json)
+                        - KML: The output will be in KML format (use extension .kml) (requires GDAL Python package)
+                        - GML: The output will be in GML format (use extension .gml) (requires GDAL Python package)
+                        - Shapefile: The output will be ESRI Shapefile (requires GDAL Python package)
+                            (use extension .shp)
+  -s, --silent          Sets process to silent which supresses all questions.
+```
+
+### Syntax Examples
+
+#### Order & download images using an AOI (Option 1)
+
+```python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson"```
+
+#### Order & download images using an EODMS search results CSV file (Option 2)
+
+```python eodms_orderdownload.py -i "C:\TEMP\Results.csv" -r order_csv```
+
+#### Order & download RCM images within date range
+
+```python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson" -d 20201019-20201119 -c RCM```
+
+#### Order & download only 2 images from search with priority level 'low' in silent mode
+
+```python eodms_orderdownload.py -u user -p passwrd -i "C:\TEMP\aoi.geojson" -m 2 -l low -s```
+
+#### Order & download only 5 images with maximum number of images per order at 2
+
+```python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson" -m 5:2```
+
+#### Download existing orders using CSV from a previous session in silent mode
+
+```python eodms_orderdownload.py -u user -p passwrd -i "C:\eodms-rapi-orderdownload\results\20201214_155904_Results.csv" -r download_only -s```
+
+#### Search for images acquired in the last 24 hours and save results to geospatial file
+
+```python eodms_orderdownload.py -c "RCM Image Products" -d "24 hours" -i C:\TEMP\aoi.geojson -r search_only -o C:\TEMP\results.geojson -s```
+
+#### Search for RCM images with incidence angles less than or equal to 20 and Radarsat-1 images with no filters
+
+```python eodms_orderdownload.py -c "RCM Image Products","Radarsat1" -i C:\TEMP\aoi.geojson -f "RCM.INCIDENCE_ANGLE<=20" -r search_only -s```
+
+#### Search for RCM images with Order Keys containing OK number 1352580
+
+```python eodms_orderdownload.py -c "RCM Image Products" -i C:\TEMP\aoi.geojson -f "ORDER_KEY LIKE %1352580%" -r search_only -s```
