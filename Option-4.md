@@ -14,7 +14,7 @@ To start the script, you can do one of the following:
 
 Enter your username and password when prompted. 
 
-You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](config.md-username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](config.md-username), leaving the keys with equal signs, and the script will prompt you again.
+You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](config-username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](config-username), leaving the keys with equal signs, and the script will prompt you again.
 
 ### Step 3 - Choose Process Option
 
@@ -34,7 +34,7 @@ Enter the number corresponding to the collections you'd like to query, separatin
 
 ### Step 6 - Enter Search Filters
 
-Next, you'll be asked for the search filters for each collection you specified in step 4. See [Filters](Filters.md) for more information on entering filters.
+Next, you'll be asked for the search filters for each collection you specified in step 4. See [Filters](Filters) for more information on entering filters.
 
 ### Step 7 - Enter Date Range
 

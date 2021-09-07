@@ -22,19 +22,19 @@ The eodms_orderdownload.py was designed using **Python 3.7** however it has been
 
 The script has 4 options for ordering and downloading images:
 
-1. [Search, order & download images using an AOI](Option-1.md)
+1. [Search, order & download images using an AOI](Option-1)
 	
 	- This option runs the full process using an AOI: querying the RAPI, ordering and downloading images.
 	
-2. [Order & download images using EODMS UI search results](Option-2.md) (CSV file)
+2. [Order & download images using EODMS UI search results](Option-2) (CSV file)
 	
 	- This option is used for ordering and downloading images already determined using the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html).
 	
-3. [Download existing orders using a CSV file from a previous order/download process](Option-3.md) (files found under "results" folder)
+3. [Download existing orders using a CSV file from a previous order/download process](Option-3) (files found under "results" folder)
 	
 	- This option allows the user to re-download an existing set of images from a previous session (all session results are save in the "results" folder as CSV files or in a location specified in the [configuration file](#config-results)).
 
-4. [Run only a search based on an AOI and input parameters](Option-4.md)
+4. [Run only a search based on an AOI and input parameters](Option-4)
 	
 	- This option only searches for images using an AOI. No ordering or downloading will occur.
 

@@ -34,13 +34,13 @@ There is a separate timeout option for orders since the time to get orders can t
 
 #### [RAPI] username
 
-The username of the EODMS account used to search, order and download. Once entered, this username will always be used if no username is [specified in the command-line](Script-Parameters.md#username--password).
+The username of the EODMS account used to search, order and download. Once entered, this username will always be used if no username is [specified in the command-line](Script-Parameters#username--password).
 
-If left blank, the script will prompt you for a username if no username is [specified in the command-line](Script-Parameters.md#username--password). The script will then ask if you want to store the username for later sessions; the username will be saved here.
+If left blank, the script will prompt you for a username if no username is [specified in the command-line](Script-Parameters#username--password). The script will then ask if you want to store the username for later sessions; the username will be saved here.
 
 #### [RAPI] password
 
-The password of the EODMS account used to search, order and download. Once entered, this password will always be used if no password is [specified in the command-line](Script-Parameters.md#username--password).
+The password of the EODMS account used to search, order and download. Once entered, this password will always be used if no password is [specified in the command-line](Script-Parameters#username--password).
 
 The password is encrypted using Python so you can only enter the password using the script. **DO NOT enter your password manually into this file**.
 

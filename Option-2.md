@@ -22,7 +22,7 @@ To start the script, you can do one of the following:
 
 Enter your username and password when prompted. 
 
-You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](config.md-username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](config.md-username), leaving the keys with equal signs, and the script will prompt you again.
+You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](config-username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](config-username), leaving the keys with equal signs, and the script will prompt you again.
 
 ### Step 4 - Choose Process Option
 
@@ -64,12 +64,12 @@ Once the orders have been submitted, the script will continue to run until the i
 
 Once the images are ready for download, they will be downloaded to the "downloads" folder in a folder with the date and time the script was started (ex: "20201215_165428").
 	
-> **NOTE**: A different "downloads" folder can be set in the "[config.ini" file](config.md).
+> **NOTE**: A different "downloads" folder can be set in the "[config.ini" file](config).
 
 > **NOTE**: If the image file already exists in the download location, it will not be downloaded again.
 
 #### Results
 
-When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Option 3](Option-3.md)).
+When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Option 3](Option-3)).
 
 If you entered an output geospatial file in Step 8, the file should exist in the path you specified.

@@ -26,7 +26,7 @@ The username & password from an EODMS account.
 
 ```-u eodms_username -p eodms_password```
 
-> **NOTE**: Using either of these parameters will bypass the "username" and "password" values in the [config.ini file](Config.md).
+> **NOTE**: Using either of these parameters will bypass the "username" and "password" values in the [config.ini file](Config).
 
 ### Process
 

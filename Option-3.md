@@ -14,7 +14,7 @@ To start the script, you can do one of the following:
 
 Enter your username and password when prompted. 
 
-You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](config.md-username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](config.md-username), leaving the keys with equal signs, and the script will prompt you again.
+You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](config-username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](config-username), leaving the keys with equal signs, and the script will prompt you again.
 
 ### Step 3 - Choose Process Option
 
@@ -42,7 +42,7 @@ The script will use the RAPI to retrieve the existing orders for the specified i
 
 The images will be downloaded to the "downloads" folder in a folder with the date and time the script was started (ex: "20201215_165428").
 	
-> **NOTE**: A different "downloads" folder can be set in the "[config.ini" file](config.md).
+> **NOTE**: A different "downloads" folder can be set in the "[config.ini" file](config).
 
 > **NOTE**: If the image file already exists in the download location, it will not be downloaded again.
 
