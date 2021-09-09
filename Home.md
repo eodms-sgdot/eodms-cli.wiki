@@ -10,8 +10,8 @@ The **eodms_orderdownload** Python script provides a command-line interface to s
 - Usage:
 	- [Option 1 - Search, order and download Images using AOI](Option-1%3A-Search,-Order-and-Download-Images-Using-AOI)
 	- [Option 2 - Order & download images using EODMS UI search results](Option-2%3A-Order-%26-Download-Images-Using-EODMS-UI-Search-Results)
-	- [Option 3](Option-3) - Download existing orders using a CSV file from a previous order/download process
-	- [Option 4](Option-4) - Run only a search based on an AOI and input parameters
+	- [Option 3 - Download existing orders using a CSV file from a previous order/download process](Option-3%3A-Download-Existing-Orders-Using-a-CSV-File-from-a-Previous-Order-Download-Process)
+	- [Option 4 - Run only a search based on an AOI and input parameters](Option-4%3A-Run-Only-a-Search-Based-On-AOI-and-Input-Parameters)
 - [Script Parameters](Script-Parameters)
 - [Config File](Config-File)
 
