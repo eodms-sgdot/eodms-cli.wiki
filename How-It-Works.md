@@ -1,14 +1,12 @@
-## How It Works
-
 The **eodms_orderdownload.py** script is used to search, order and download imagery from the EODMS using the REST API (RAPI) service.
 
-### Requirements
+## Requirements
 
-#### Python
+### Python
 
 The eodms_orderdownload.py was designed using **Python 3.7** however it has been tested successfully in Python 3.6.10. Using a version prior to Python 3.6 is not recommended as the script will not work properly.
 
-#### Python Packages
+### Python Packages
 
 | Package Name  | Use                                                 | URL                                     |
 |---------------|-----------------------------------------------------|-----------------------------------------|
@@ -18,7 +16,7 @@ The eodms_orderdownload.py was designed using **Python 3.7** however it has been
 | geomet        | Used to import WKT geometry text.                   | https://pypi.org/project/geomet/        |
 | GDAL          | (Optional) Only required when using AOI shapefiles. | https://pypi.org/project/GDAL/          |
 
-### Options
+## Options
 
 The script has 4 options for ordering and downloading images:
 
@@ -38,11 +36,11 @@ The script has 4 options for ordering and downloading images:
 	
 	- This option only searches for images using an AOI. No ordering or downloading will occur.
 
-### Input File
+## Input File
 
 The script accepts either an **AOI with a polygon** (Shapefile, GeoJSON, GML or KML) (options 1 & 3), a **CSV file** containing results **exported from the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html)** (option 2) or a **CSV file** from a **previous session** (option 4).
 
-### Other Parameters
+## Other Parameters
 
 The script contains other parameters which help to limit the scope of a search (only when using an AOI):
 
@@ -50,7 +48,7 @@ The script contains other parameters which help to limit the scope of a search (
 2. You can specify a **date range** to narrow your search by a given time.
 3. You can also specify the **maximum number of images** you'd like to order/download as well as the **maximum number of order items per order**.
 
-### Query
+## Query
 
 All image queries use the RAPI search service at https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search (see [Wiki - Advanced Search](https://github.com/nrcan-eodms-sgdot-rncan/eodms-rapi-orderdownload/wiki/Directly-Accessing-the-EODMS-REST-API#rapi---advanced-search) for more info).
 
@@ -58,7 +56,7 @@ If an **AOI file** is provided, the script will query the RAPI for any images, w
 
 If a **EODMS CSV file** is used, the script will extract the entries from the file and query the RAPI for the proper image information.
 
-### Order
+## Order
 
 Once the RAPI returns search results, the script submits these images to the RAPI order service at https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/order (see [Wiki - Create/Send an Order](https://github.com/nrcan-eodms-sgdot-rncan/eodms-rapi-orderdownload/wiki/Directly-Accessing-the-EODMS-REST-API#createsend-an-order) for more info).
 
@@ -66,7 +64,7 @@ If a **maximum number of images** was set, only the first set of images up to th
 
 If a **maximum number of order items per order** was specified, then each order will contain order items (images) up to this maximum. If no maximum was set, each order will contain 100 order items (this value is set by the EODMS).
 
-### Download
+## Download
 
 Next, the script will download all the images as they become available for download.
 
