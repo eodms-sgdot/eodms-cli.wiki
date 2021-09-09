@@ -1,12 +1,10 @@
-## Config File
-
 The **config.ini** file is located in the same folder as the eodms_orderdownload.py script.
 
-### Config Entries
+## Config Entries
 
-#### [Script]
+### [Script]
 
-**downloads**
+#### downloads
 
 The folder location where the images will be downloaded. The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.
 
