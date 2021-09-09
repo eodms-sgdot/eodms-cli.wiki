@@ -250,7 +250,10 @@ The two maximums are separated by a colon (\<total_orders\>:\<total_images_per_o
 
 ### Output Geospatial File
 
-The output file path which will contain the results of the search in a geospatial format. Can be a relative path or an absolute path.
+The output geospatial file parameter can either be:
+
+- A path which will contain the results of the search in a geospatial format. Can be a relative path or an absolute path.
+- The file type, either ```geojson```, ```kml```, ```gml``` or ```shp```. The output file will be saved to the same location in the current folder in format <date>_outlines.geojson.
 
 #### Syntax Example
 
