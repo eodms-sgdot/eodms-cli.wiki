@@ -32,6 +32,14 @@ The total timeout time, in seconds, for orders sent to the RAPI.
 
 There is a separate timeout option for orders since the time to get orders can take quite a while depending on the number of orders for the user.
 
+#### [Script] keep_results
+
+The most recent time to keep the files in the results folder. Must be a time interval such as '1 month', '5 days' or '1 year'. Default is 1 month.
+
+#### [Script] keep_downloads
+
+The most recent time to keep the files in the downloads folder. Must be a time interval such as '1 month', '5 days' or '1 year'. Default is 1 month.
+
 #### [RAPI] username
 
 The username of the EODMS account used to search, order and download. Once entered, this username will always be used if no username is [specified in the command-line](Script-Parameters#username--password).
