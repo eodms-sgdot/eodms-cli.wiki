@@ -34,11 +34,11 @@ There is a separate timeout option for orders since the time to get orders can t
 
 #### keep_results
 
-The most recent time to keep the files in the results folder. Must be a time interval such as '1 month', '5 days' or '1 year'. Default is 1 month.
+The most recent time to keep the files in the results folder. Must be a time interval such as '1 month', '5 days' or '1 year'. Default is empty meaning files will be kept indefinitely.
 
 #### keep_downloads
 
-The most recent time to keep the files in the downloads folder. Must be a time interval such as '1 month', '5 days' or '1 year'. Default is 1 month.
+The most recent time to keep the files in the downloads folder. Must be a time interval such as '1 month', '5 days' or '1 year'. Default is empty meaning files will be kept indefinitely.
 
 ### [RAPI]
 
