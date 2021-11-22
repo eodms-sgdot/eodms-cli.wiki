@@ -1,4 +1,4 @@
-# Option 1: Search, order & download images using an AOI and/or filters
+# Process 1: Search, order & download images using an AOI and/or filters
 
 ## Step 1 - Start Script
 
