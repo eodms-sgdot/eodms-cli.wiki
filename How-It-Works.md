@@ -16,29 +16,35 @@ The eodms_orderdownload.py was designed using **Python 3.7** however it has been
 | geomet        | Used to import WKT geometry text.                   | https://pypi.org/project/geomet/        |
 | GDAL          | (Optional) Only required when using AOI shapefiles. | https://pypi.org/project/GDAL/          |
 
-## Options
+## Processes
 
-The script has 4 options for ordering and downloading images:
+The script has 5 processes for ordering and downloading images:
 
-1. [Search, order & download images using an AOI](Option-1)
+1. [Search, order & download images using an AOI and/or filters](Process-1)
 	
-	- This option runs the full process using an AOI: querying the RAPI, ordering and downloading images.
+	- This option runs the full process using an AOI and/or a set of filters: querying the RAPI, ordering and downloading images.
 	
-2. [Order & download images using EODMS UI search results](Option-2) (CSV file)
+2. [Order & download images using EODMS UI search results](Process-2) (CSV file)
 	
 	- This option is used for ordering and downloading images already determined using the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html).
 	
-3. [Download existing orders using a CSV file from a previous order/download process](Option-3) (files found under "results" folder)
+3. [Download existing orders using a CSV file from a previous order/download process](Process-3) (files found under "results" folder)
 	
 	- This option allows the user to re-download an existing set of images from a previous session (all session results are save in the "results" folder as CSV files or in a location specified in the [configuration file](#config-results)).
 
-4. [Run only a search based on an AOI and input parameters](Option-4)
+4. [Run only a search based on an AOI and/or filters](Process-4)
 	
-	- This option only searches for images using an AOI. No ordering or downloading will occur.
+	- This option only searches for images using an AOI and/or a set of filters. No ordering or downloading will occur.
 
-## Input File
+5. [Order and download a single or set of images using Record IDs](Process-5)
 
-The script accepts either an **AOI with a polygon** (Shapefile, GeoJSON, GML or KML) (options 1 & 3), a **CSV file** containing results **exported from the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html)** (option 2) or a **CSV file** from a **previous session** (option 4).
+## Input File/AOI
+
+For an input, the script accepts one of the following:
+
+1. An **AOI file with a polygon** (Shapefile, GeoJSON, GML or KML) or an AOI polygon in WKT format (processes 1 & 3)
+2. A **CSV file** containing results **exported from the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html)** (process 2)
+3. A **CSV file** from a **previous session** (process 4).
 
 ## Other Parameters
 
