@@ -1,3 +1,5 @@
+# Process 2: Order & Download Images Using EODMS UI Search Results
+
 ## Step 1 - Get CSV From EODMS UI
 
 Before running the script: 
