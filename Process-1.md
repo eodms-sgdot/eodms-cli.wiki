@@ -91,6 +91,6 @@ Once the images are ready for download, they will be downloaded to the "download
 
 ### Results
 
-When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Option 3](Option-3)).
+When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Process 3](Process-3)).
 
 If you entered an output geospatial file in Step 8, the file should exist in the path you specified.
