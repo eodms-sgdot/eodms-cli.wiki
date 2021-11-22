@@ -24,13 +24,15 @@ When prompted ```What would you like to do?```, enter ```1``` (or press enter as
 
 Enter the number corresponding to the collections you'd like to query, separating each with a comma.
 
-## Step 5 - Enter AOI File
+## Step 5 - Enter AOI
 
 You'll be asked to enter the relative or absolute path of an AOI file containing one or more features.
 
-The AOI file can be a GML, KML GeoJSON or Shapefile (Shapefiles require the GDAL Python package).
+The AOI file can be a GML, KML GeoJSON or Shapefile (Shapefiles require the GDAL Python package) or a WKT polygon.
 
 > **NOTE**: If you drag-and-dropped a file onto the batch file in Step 1, you will not be asked to enter an AOI file.
+
+> **NOTE**: As of version 2.2.0, the input AOI is no longer required.
 
 ## Step 6 - Enter Search Filters
 
