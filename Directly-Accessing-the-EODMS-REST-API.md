@@ -1205,7 +1205,6 @@ The geometry operators are:
 | CONTAINED BY  | Determines if an image geometry is fully within a specified geometry.                                                       |
 | CROSSES       | Determines if an image geometry crosses a specified geometry.                                                               |
 | DISJOINT WITH | Determines if an image geometry does not intersect or touch a specified geometry.                                           |
-| EQUALS        | Determines if an image geometry is equal to a specified geometry.                                                           |
 | INTERSECTS    | Determines if an image geometry intersects or touches a specific point of a specified geometry.                             |
 | OVERLAPS      | Determines if an image geometry shares space with a specified geometry but is not completely contained within the geometry. |
 | TOUCHES       | Determines if an image geometry touches at a single point or along a boundary of a specified geometry.                      |
