@@ -1197,7 +1197,7 @@ The string operators are LIKE, STARTS WITH, ENDS WITH, CONTAINS, and the six num
 
 The valid time duration operators are <, <=, >, and >=, with the interpretation being relative to (before) the time the query is executed.
 
-The geometry operators are (same as [PostgreSQL spatial relationships](http://postgis.net/workshops/postgis-intro/spatial_relationships.html)):
+The geometry operators are:
 
 | Operator      | Description                                                                                                                 |
 |---------------|-----------------------------------------------------------------------------------------------------------------------------|
@@ -1210,6 +1210,8 @@ The geometry operators are (same as [PostgreSQL spatial relationships](http://po
 | OVERLAPS      | Determines if an image geometry shares space with a specified geometry but is not completely contained within the geometry. |
 | TOUCHES       | Determines if an image geometry touches at a single point or along a boundary of a specified geometry.                      |
 | WITHIN        | Determines if an image geometry is fully within a specified geometry.                                                       |
+
+The geometry operators are the same as [PostgreSQL spatial relationships](http://postgis.net/workshops/postgis-intro/spatial_relationships.html).
 
 Additionally, the BETWEEN clause from traditional SQL may be used with numeric and timestamp operands, and the IN clause may be used with numeric operands.
 
