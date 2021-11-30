@@ -1197,7 +1197,19 @@ The string operators are LIKE, STARTS WITH, ENDS WITH, CONTAINS, and the six num
 
 The valid time duration operators are <, <=, >, and >=, with the interpretation being relative to (before) the time the query is executed.
 
-The geometry operators are CONTAINS, CONTAINED BY, CROSSES, DISJOINT WITH, INTERSECTS, OVERLAPS, TOUCHES, and WITHIN.
+The geometry operators are (same as [PostgreSQL spatial relationships](http://postgis.net/workshops/postgis-intro/spatial_relationships.html)):
+
+| Operator      | Description                                                                                                                 |
+|---------------|-----------------------------------------------------------------------------------------------------------------------------|
+| CONTAINS      | Determines if an image geometry is fully within a specified geometry.                                                       |
+| CONTAINED BY  | Determines if an image geometry is fully within a specified geometry.                                                       |
+| CROSSES       | Determines if an image geometry crosses a specified geometry.                                                               |
+| DISJOINT WITH | Determines if an image geometry does not intersect or touch a specified geometry.                                           |
+| EQUALS        | Determines if an image geometry is equal to a specified geometry.                                                           |
+| INTERSECTS    | Determines if an image geometry intersects or touches a specific point of a specified geometry.                             |
+| OVERLAPS      | Determines if an image geometry shares space with a specified geometry but is not completely contained within the geometry. |
+| TOUCHES       | Determines if an image geometry touches at a single point or along a boundary of a specified geometry.                      |
+| WITHIN        | Determines if an image geometry is fully within a specified geometry.                                                       |
 
 Additionally, the BETWEEN clause from traditional SQL may be used with numeric and timestamp operands, and the IN clause may be used with numeric operands.
 
