@@ -44,7 +44,7 @@ Here is a quick list of parameters for the script:
 	<tr>
 		<td><a href="#collections">Collections</a></td>
 		<td><code>-c --collections</code></td>
-		<td><a href="../Process-1">1</a>, <a href="../Process-4">4</a></td>
+		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
 		<td>The collection of the images being ordered.</td>
 	</tr>
 	<tr>
