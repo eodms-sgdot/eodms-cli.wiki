@@ -2,19 +2,23 @@ The script can be run on its own or with a batch file containing specific parame
 
 Here is a quick list of parameters for the script:
 
-| Parameter                                         | Flags                  | Description                                                                                    |
-|---------------------------------------------------|------------------------|------------------------------------------------------------------------------------------------|
-| [Username](#username--password)                   | ```-u --username```    | The username of the EODMS account used for authentication.                                     |
-| [Password](#username--password)                   | ```-p --password```    | The password of the EODMS account used for authentication.                                     |
-| [Process](#process)                               | ```-r --process```     | The type of process to run.                                                                    |
-| [Input File](#input-file)                         | ```-i --input```       | The input file.                                                                                |
-| [Collections](#collections)                       | ```-c --collections``` | The collection of the images being ordered.                                                    |
-| [Filters](#filters)                               | ```-f --filters```     | Used to set available filters to narrow image search results for ordering/downloading.         |
-| [Date Range](#date-range)                         | ```-d --dates```       | The date range for the query.                                                                  |
-| [Maximums](#maximums)                             | ```-m --maximum```     | The maximum number of images to order and download and the maximum number of images per order. |
-| [Output Geospatial File](#output-geospatial-file) | ```-o --output```      | The output file path containing the results in a geospatial format.                            |
-| [Priority Level](#priority-level)                 | ```-l --priority```    | The priority level for the orders.                                                             |
-| [Help](#help)                                     | ```-h --help```        | Shows help for the eodms_orderdownload script.                                                 |
+| Parameter                                         | Flags                    | Process    | Description                                                                                    |
+|---------------------------------------------------|--------------------------|------------|------------------------------------------------------------------------------------------------|
+| [Username](#username--password)                   | ```-u --username```      | All        | The username of the EODMS account used for authentication.                                     |
+| [Password](#username--password)                   | ```-p --password```      | All        | The password of the EODMS account used for authentication.                                     |
+| [Process](#process)                               | ```-r -prc --process```  | All        | The type of process to run.                                                                    |
+| [Input File](#input-file)                         | ```-i --input```         | 1-4        | The input file.                                                                                |
+| [Collections](#collections)                       | ```-c --collections```   | [1](../Process-1), [4](../Process-4)       | The collection of the images being ordered.                                                    |
+| [Filters](#filters)                               | ```-f --filters```       | [1](../Process-1), [4](../Process-4)       | Used to set available filters to narrow image search results for ordering/downloading.         |
+| [Date Range](#date-range)                         | ```-d --dates```         | [1](../Process-1), [4](../Process-4)       | The date range for the query.                                                                  |
+| [Maximums](#maximums)                             | ```-m -max --maximum```  | [1](../Process-1), [2](../Process-2)       | The maximum number of images to order and download and the maximum number of images per order. |
+| [Priority Level](#priority-level)                 | ```-l -pri --priority``` | [1](../Process-1), [2](../Process-2), [3](../Process-3), [5](../Process-5) | The priority level for the orders.                                                             |
+| [Output Geospatial File](#output-geospatial-file) | ```-o --output```        | All        | The output file path containing the results in a geospatial format.                            |
+| [CSV Fields](#csv-fields)                         | ```-cf --csv_fields```   | [2](../Process-2)          | The fields in the input CSV file used to get images.                                           |
+| [AWS](#aws)                                       | ```-a --aws```           | [1](../Process-1), [2](../Process-2), [3](../Process-3), [5](../Process-5) | Determines whether to download from AWS (only applies to Radarsat-1 imagery).                  |
+| [Silent](#silent)                                 | ```-s --silent```        | All        | Sets process to silent which supresses all questions.                                          |
+| [Version](#version)                               | ```-v --version```       | N/A        | Prints the version of the script.                                                              |
+| [Help](#help)                                     | ```-h --help```          | N/A        | Shows help for the eodms_orderdownload script.                                                 |
 
 ## Username & Password
 
@@ -30,16 +34,17 @@ The username & password from an EODMS account.
 
 The process which the script will run. The options are:
 
-| Option              | Description                                                                                                                       |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| ```full```          | Option 1 - Search, order & download images using an AOI.                                                                          |
-| ```order_csv```     | Option 2 - Order & download images using EODMS UI search results (CSV file).                                                      |
-| ```download_only``` | Option 3 - Download existing orders using a CSV file from a previous order/download process (files found under "results" folder). |
-| ```search_only```   | Option 4 - Conducts a search on the RAPI using an AOI and input parameters. No ordering or downloading will occur.                |
+| Process             | Description                                                                                                                        |
+|---------------------|------------------------------------------------------------------------------------------------------------------------------------|
+| ```full```          | Process 1 - Search, order & download images using an AOI.                                                                          |
+| ```order_csv```     | Process 2 - Order & download images using EODMS UI search results (CSV file).                                                      |
+| ```download_only``` | Process 3 - Download existing orders using a CSV file from a previous order/download process (files found under "results" folder). |
+| ```search_only```   | Process 4 - Conducts a search on the RAPI using an AOI and input parameters. No ordering or downloading will occur.                |
+| ```record_id```     | Process 5 - Orders and downloads a specified image or a list of specified images using the Record Ids.                             |
 
 ### Syntax example 
 
-```-r search_only```
+```-prc search_only```
 
 ## Input File
 
@@ -47,9 +52,9 @@ The input file with either an relative or absolute path.
 
 Depending on the process, the input file can be:
 	
-- Options 1 & 4: An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).
-- Option 2: A CSV file from the EODMS UI.
-- Option 3: A CSV results file from a previous session of this script.
+- Processes 1 & 4: An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).
+- Process 2: A CSV file from the EODMS UI.
+- Process 3: A CSV results file from a previous session of this script.
 
 ### Syntax example
 
@@ -234,15 +239,15 @@ The two maximums are separated by a colon (\<total_orders\>:\<total_images_per_o
 
 ### Syntax Examples
 
-```-m 20:10```: 
+```-max 20:10```: 
 
 - The total number of images that will be ordered overall is 20. These 20 images will be divided into 2 orders containing 10 items each.
 
-```-m 150```:
+```-max 150```:
 
 - Only 150 images will be ordered. The maximum number of items per order will be 100 as this is maximum set by the EODMS (so 2 orders will be submitted).
 
-```-m :5```:
+```-max :5```:
 
 - No limit on orders will be set. Each order will be limited to 5 images.
 
@@ -265,7 +270,27 @@ The priority level of the orders. Can either be 'Low', 'Medium', 'High' or 'Urge
 
 ### Syntax Example
 
-```-l low```
+```-pri low```
+
+## CSV Fields
+
+The fields in the input CSV file used to get images. This only applies to Process 2.
+
+### Syntax Example
+
+```-cf "Image Id","End Date"```
+
+## AWS
+
+Determines whether to download from AWS (only applies to Radarsat-1 imagery).
+
+## Silent
+
+Sets process to silent which supresses all questions. 
+
+## Version
+
+Prints the version of the script.
 
 ## Help
 
