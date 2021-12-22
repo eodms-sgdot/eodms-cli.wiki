@@ -50,25 +50,25 @@ Here is a quick list of parameters for the script:
 	<tr>
 		<td><a href="#filters">Filters</a></td>
 		<td><code>-f --filters</code></td>
-		<td><a href="../Process-1">1</a>, <a href="../Process-4">4</a></td>
+		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
 		<td>Used to set available filters to narrow image search results for ordering/downloading.</td>
 	</tr>
 	<tr>
 		<td><a href="#date-range">Date Range</a></td>
 		<td><code>-d --dates</code></td>
-		<td><a href="../Process-1">1</a>, <a href="../Process-4">4</a></td>
+		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
 		<td>The date range for the query.</td>
 	</tr>
 	<tr>
 		<td><a href="#maximums">Maximums</a></td>
 		<td><code>-m -max --maximum</code></td>
-		<td><a href="../Process-1">1</a>, <a href="../Process-2">2</a></td>
+		<td><a href="Process-1">1</a>, <a href="Process-2">2</a></td>
 		<td>The maximum number of images to order and download and the maximum number of images per order.</td>
 	</tr>
 	<tr>
 		<td><a href="#priority-level">Priority Level</a></td>
 		<td><code>-l -pri --priority</code></td>
-		<td><a href="../Process-1">1</a>, <a href="../Process-2">2</a>, <a href="../Process-3">3</a>, <a href="../Process-5">5</a></td>
+		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a>, <a href="Process-5">5</a></td>
 		<td>The priority level for the orders.</td>
 	</tr>
 	<tr>
@@ -80,13 +80,13 @@ Here is a quick list of parameters for the script:
 	<tr>
 		<td><a href="#csv-fields">CSV Fields</a></td>
 		<td><code>-cf --csv_fields</code></td>
-		<td><a href="../Process-2">2</a></td>
+		<td><a href="Process-2">2</a></td>
 		<td>The fields in the input CSV file used to get images.</td>
 	</tr>
 	<tr>
 		<td><a href="#aws">AWS</a></td>
 		<td><code>-a --aws</code></td>
-		<td><a href="../Process-1">1</a>, <a href="../Process-2">2</a>, <a href="../Process-3">3</a>, <a href="../Process-5">5</a></td>
+		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a>, <a href="Process-5">5</a></td>
 		<td>Determines whether to download from AWS (only applies to Radarsat-1 imagery).</td>
 	</tr>
 	<tr>
