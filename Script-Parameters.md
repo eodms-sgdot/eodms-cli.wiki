@@ -2,23 +2,112 @@ The script can be run on its own or with a batch file containing specific parame
 
 Here is a quick list of parameters for the script:
 
-| Parameter                                         | <div style="width: 150px">Flags</div>                    | Process    | Description                                                                                    |
-|---------------------------------------------------|--------------------------|------------|------------------------------------------------------------------------------------------------|
-| [Username](#username--password)                   | ```-u --username```      | All        | The username of the EODMS account used for authentication.                                     |
-| [Password](#username--password)                   | ```-p --password```      | All        | The password of the EODMS account used for authentication.                                     |
-| [Process](#process)                               | ```-r -prc --process```  | All        | The type of process to run.                                                                    |
-| [Input File](#input-file)                         | ```-i --input```         | 1-4        | The input file.                                                                                |
-| [Collections](#collections)                       | ```-c --collections```   | [1](../Process-1), [4](../Process-4)       | The collection of the images being ordered.                                                    |
-| [Filters](#filters)                               | ```-f --filters```       | [1](../Process-1), [4](../Process-4)       | Used to set available filters to narrow image search results for ordering/downloading.         |
-| [Date Range](#date-range)                         | ```-d --dates```         | [1](../Process-1), [4](../Process-4)       | The date range for the query.                                                                  |
-| [Maximums](#maximums)                             | ```-m -max --maximum```  | [1](../Process-1), [2](../Process-2)       | The maximum number of images to order and download and the maximum number of images per order. |
-| [Priority Level](#priority-level)                 | ```-l -pri --priority``` | [1](../Process-1), [2](../Process-2), [3](../Process-3), [5](../Process-5) | The priority level for the orders.                                                             |
-| [Output Geospatial File](#output-geospatial-file) | ```-o --output```        | All        | The output file path containing the results in a geospatial format.                            |
-| [CSV Fields](#csv-fields)                         | ```-cf --csv_fields```   | [2](../Process-2)          | The fields in the input CSV file used to get images.                                           |
-| [AWS](#aws)                                       | ```-a --aws```           | [1](../Process-1), [2](../Process-2), [3](../Process-3), [5](../Process-5) | Determines whether to download from AWS (only applies to Radarsat-1 imagery).                  |
-| [Silent](#silent)                                 | ```-s --silent```        | All        | Sets process to silent which supresses all questions.                                          |
-| [Version](#version)                               | ```-v --version```       | N/A        | Prints the version of the script.                                                              |
-| [Help](#help)                                     | ```-h --help```          | N/A        | Shows help for the eodms_orderdownload script.                                                 |
+<table>
+	<tr>
+		<td style="text-align: center;">
+			<b>Parameter</b>
+		</td>
+		<td style="text-align: center; width: 175px">
+			<b>Flags</b>
+		</td>
+		<td style="text-align: center;">
+			<b>Process</b>
+		</td>
+		<td style="text-align: center;">
+			<b>Description</b>
+		</td>
+	</tr>
+	<tr>
+		<td><a href="#username--password">Username</a></td>
+		<td><code>-u --username</code></td>
+		<td>All</td>
+		<td>The username of the EODMS account used for authentication.</td>
+	</tr>
+	<tr>
+		<td><a href="#username--password">Password</a></td>
+		<td><code>-p --password</code></td>
+		<td>All</td>
+		<td>The password of the EODMS account used for authentication.</td>
+	</tr>
+	<tr>
+		<td><a href="#process">Process</a></td>
+		<td><code>-r -prc --process</code></td>
+		<td>All</td>
+		<td>The type of process to run.</td>
+	</tr>
+	<tr>
+		<td><a href="#input-file">Input File</a></td>
+		<td><code>-i --input</code></td>
+		<td>1-4</td>
+		<td>The input file, either a geospatial file or a CSV file.</td>
+	</tr>
+	<tr>
+		<td><a href="#collections">Collections</a></td>
+		<td><code>-c --collections</code></td>
+		<td><a href="../Process-1">1</a>, <a href="../Process-4">4</a></td>
+		<td>The collection of the images being ordered.</td>
+	</tr>
+	<tr>
+		<td><a href="#filters">Filters</a></td>
+		<td><code>-f --filters</code></td>
+		<td><a href="../Process-1">1</a>, <a href="../Process-4">4</a></td>
+		<td>Used to set available filters to narrow image search results for ordering/downloading.</td>
+	</tr>
+	<tr>
+		<td><a href="#date-range">Date Range</a></td>
+		<td><code>-d --dates</code></td>
+		<td><a href="../Process-1">1</a>, <a href="../Process-4">4</a></td>
+		<td>The date range for the query.</td>
+	</tr>
+	<tr>
+		<td><a href="#maximums">Maximums</a></td>
+		<td><code>-m -max --maximum</code></td>
+		<td><a href="../Process-1">1</a>, <a href="../Process-2">2</a></td>
+		<td>The maximum number of images to order and download and the maximum number of images per order.</td>
+	</tr>
+	<tr>
+		<td><a href="#priority-level">Priority Level</a></td>
+		<td><code>-l -pri --priority</code></td>
+		<td><a href="../Process-1">1</a>, <a href="../Process-2">2</a>, <a href="../Process-3">3</a>, <a href="../Process-5">5</a></td>
+		<td>The priority level for the orders.</td>
+	</tr>
+	<tr>
+		<td><a href="#output-geospatial-file">Output Geospatial File</a></td>
+		<td><code>-o --output</code></td>
+		<td>All</td>
+		<td>The output file path containing the results in a geospatial format.</td>
+	</tr>
+	<tr>
+		<td><a href="#csv-fields">CSV Fields</a></td>
+		<td><code>-cf --csv_fields</code></td>
+		<td><a href="../Process-2">2</a></td>
+		<td>The fields in the input CSV file used to get images.</td>
+	</tr>
+	<tr>
+		<td><a href="#aws">AWS</a></td>
+		<td><code>-a --aws</code></td>
+		<td><a href="../Process-1">1</a>, <a href="../Process-2">2</a>, <a href="../Process-3">3</a>, <a href="../Process-5">5</a></td>
+		<td>Determines whether to download from AWS (only applies to Radarsat-1 imagery).</td>
+	</tr>
+	<tr>
+		<td><a href="#silent">Silent</a></td>
+		<td><code>-s --silent</code></td>
+		<td>All</td>
+		<td>Sets process to silent which supresses all questions.</td>
+	</tr>
+	<tr>
+		<td><a href="#version">Version</a></td>
+		<td><code>-u --username</code></td>
+		<td>N/A</td>
+		<td>Prints the version of the script.</td>
+	</tr>
+	<tr>
+		<td><a href="#help">Help</a></td>
+		<td><code>-h --help</code></td>
+		<td>N/A</td>
+		<td>Shows help for the eodms_orderdownload script.</td>
+	</tr>
+</table>
 
 ## Username & Password
 
