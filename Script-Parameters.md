@@ -2,7 +2,7 @@ The script can be run on its own or with a batch file containing specific parame
 
 Here is a quick list of parameters for the script:
 
-| Parameter                                         | <div style="width: 50px">Flags</div>                    | Process    | Description                                                                                    |
+| Parameter                                         | <div style="width: 150px">Flags</div>                    | Process    | Description                                                                                    |
 |---------------------------------------------------|--------------------------|------------|------------------------------------------------------------------------------------------------|
 | [Username](#username--password)                   | ```-u --username```      | All        | The username of the EODMS account used for authentication.                                     |
 | [Password](#username--password)                   | ```-p --password```      | All        | The password of the EODMS account used for authentication.                                     |
