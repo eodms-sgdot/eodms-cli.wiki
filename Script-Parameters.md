@@ -472,4 +472,4 @@ optional arguments:
 
 ### Search for RCM images with Order Keys containing OK number 1352580
 
-<code><pre>python eodms_orderdownload.py -c "RCM Image Products" -i C:\TEMP\aoi.geojson -f "ORDER_KEY LIKE %1352580%" -prc search_only -s</pre></code>
+<pre><code>python eodms_orderdownload.py -c "RCM Image Products" -i C:\TEMP\aoi.geojson -f "ORDER_KEY LIKE %1352580%" -prc search_only -s</code></pre>
