@@ -4,20 +4,20 @@ Here is a quick list of parameters for the script:
 
 <table>
 	<tr>
-		<td style="text-align: center;">
+		<th style="text-align: center;">
 			<b>Parameter</b>
-		</td>
-		<td style="text-align: center>
+		</th>
+		<th style="text-align: center>
                         <div style="width: 175px">
 			    <b>Flags</b>
                         </div>
-		</td>
-		<td style="text-align: center;">
+		</th>
+		<th style="text-align: center;">
 			<b>Process</b>
-		</td>
-		<td style="text-align: center;">
+		</th>
+		<th style="text-align: center;">
 			<b>Description</b>
-		</td>
+		</th>
 	</tr>
 	<tr>
 		<td><a href="#username--password">Username</a></td>
