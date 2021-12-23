@@ -22,7 +22,7 @@ To start the script, you can do one of the following:
 
 Enter your username and password when prompted. 
 
-You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](config-username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](config-username), leaving the keys with equal signs, and the script will prompt you again.
+You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](Config-File#username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](Config-File#username), leaving the keys with equal signs, and the script will prompt you again.
 
 ## Step 4 - Choose Process Option
 
