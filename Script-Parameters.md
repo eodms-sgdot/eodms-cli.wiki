@@ -8,8 +8,8 @@ Here is a quick list of parameters for the script:
 			<b>Parameter</b>
 		</th>
 		<th style="text-align: center>
-                        <div style="width: 175px">
-			    <b>Flags &nbsp &nbsp &nbsp &nbsp</b>
+                        <div style="width: 50%">
+			    <b>Flags</b>
                         </div>
 		</th>
 		<th style="text-align: center;">
