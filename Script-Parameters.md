@@ -9,7 +9,7 @@ Here is a quick list of parameters for the script:
 		</th>
 		<th style="text-align: center>
                         <div style="width: 50%">
-			    <b>Flags</b>
+			    <b>Flags&nbsp;&nbsp;&nbsp;&nbsp;</b>
                         </div>
 		</th>
 		<th style="text-align: center;">
