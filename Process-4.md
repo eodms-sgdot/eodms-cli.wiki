@@ -14,7 +14,7 @@ To start the script, you can do one of the following:
 
 Enter your username and password when prompted. 
 
-You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](config-username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](config-username), leaving the keys with equal signs, and the script will prompt you again.
+You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](Config-File#username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](Config-File#username), leaving the keys with equal signs, and the script will prompt you again.
 
 ## Step 3 - Choose Process Option
 
@@ -36,7 +36,7 @@ The AOI file can be a GML, KML GeoJSON or Shapefile (Shapefiles require the GDAL
 
 ## Step 6 - Enter Search Filters
 
-Next, you'll be asked for the search filters for each collection you specified in step 4. See [Filters](Filters) for more information on entering filters.
+Next, you'll be asked for the search filters for each collection you specified in step 4. See [Filters](Script-Parameters#filters) for more information on entering filters.
 
 ## Step 7 - Enter Date Range
 
@@ -58,6 +58,6 @@ The output file can be GeoJSON, KML, GML or Shapefile (requires GDAL Python pack
 
 ### Search & Results
 
-The script will run a query using the RAPI and export the results in a CSV file in the "results" folder (or whichever folder is specified in the [configuration file](#config-results)).
+The script will run a query using the RAPI and export the results in a CSV file in the "results" folder (or whichever folder is specified in the [configuration file](Config-File#results)).
 
 If you entered an output geospatial file in Step 8, the file should exist in the path you specified.
