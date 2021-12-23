@@ -7,8 +7,10 @@ Here is a quick list of parameters for the script:
 		<td style="text-align: center;">
 			<b>Parameter</b>
 		</td>
-		<td style="text-align: center; width: 175px">
-			<b>Flags</b>
+		<td style="text-align: center>
+                        <div style="width: 175px">
+			    <b>Flags</b>
+                        </div>
 		</td>
 		<td style="text-align: center;">
 			<b>Process</b>
