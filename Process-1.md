@@ -36,7 +36,7 @@ The AOI file can be a GML, KML GeoJSON or Shapefile (Shapefiles require the GDAL
 
 ## Step 6 - Enter Search Filters
 
-Next, you'll be asked for the search filters for each collection you specified in step 4. See [Filters](Filters) for more information on entering filters.
+Next, you'll be asked for the search filters for each collection you specified in step 4. See [Filters](Script-Parameters#filters) for more information on entering filters.
 
 ## Step 7 - Enter Date Range
 
