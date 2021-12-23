@@ -7,7 +7,7 @@ Here is a quick list of parameters for the script:
 		<th style="text-align: center;">
 			<b>Parameter</b>
 		</th>
-		<th style="text-align: center>
+		<th style="text-align: center;">
 			<b>Flags&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b>
 		</th>
 		<th style="text-align: center;">
