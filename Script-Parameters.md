@@ -444,7 +444,7 @@ optional arguments:
 
 ### Order & download images using an EODMS search results CSV file (Option 2)
 
-```python eodms_orderdownload.py -i "C:\TEMP\Results.csv" -r order_csv```
+```python eodms_orderdownload.py -i "C:\TEMP\Results.csv" -prc order_csv```
 
 ### Order & download RCM images within date range
 
@@ -452,24 +452,24 @@ optional arguments:
 
 ### Order & download only 2 images from search with priority level 'low' in silent mode
 
-```python eodms_orderdownload.py -u user -p passwrd -i "C:\TEMP\aoi.geojson" -m 2 -l low -s```
+```python eodms_orderdownload.py -u user -p passwrd -i "C:\TEMP\aoi.geojson" -max 2 -l low -s```
 
 ### Order & download only 5 images with maximum number of images per order at 2
 
-```python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson" -m 5:2```
+```python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson" -max 5:2```
 
 ### Download existing orders using CSV from a previous session in silent mode
 
-```python eodms_orderdownload.py -u user -p passwrd -i "C:\eodms-rapi-orderdownload\results\20201214_155904_Results.csv" -r download_only -s```
+```python eodms_orderdownload.py -u user -p passwrd -i "C:\eodms-rapi-orderdownload\results\20201214_155904_Results.csv" -prc download_only -s```
 
 ### Search for images acquired in the last 24 hours and save results to geospatial file
 
-```python eodms_orderdownload.py -c "RCM Image Products" -d "24 hours" -i C:\TEMP\aoi.geojson -r search_only -o C:\TEMP\results.geojson -s```
+```python eodms_orderdownload.py -c "RCM Image Products" -d "24 hours" -i C:\TEMP\aoi.geojson -prc search_only -o C:\TEMP\results.geojson -s```
 
 ### Search for RCM images with incidence angles less than or equal to 20 and Radarsat-1 images with no filters
 
-```python eodms_orderdownload.py -c "RCM Image Products","Radarsat1" -i C:\TEMP\aoi.geojson -f "RCM.INCIDENCE_ANGLE<=20" -r search_only -s```
+```python eodms_orderdownload.py -c "RCM Image Products","Radarsat1" -i C:\TEMP\aoi.geojson -f "RCM.INCIDENCE_ANGLE<=20" -prc search_only -s```
 
 ### Search for RCM images with Order Keys containing OK number 1352580
 
-```python eodms_orderdownload.py -c "RCM Image Products" -i C:\TEMP\aoi.geojson -f "ORDER_KEY LIKE %1352580%" -r search_only -s```
+```python eodms_orderdownload.py -c "RCM Image Products" -i C:\TEMP\aoi.geojson -f "ORDER_KEY LIKE %1352580%" -prc search_only -s```
