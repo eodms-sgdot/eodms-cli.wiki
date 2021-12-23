@@ -438,7 +438,7 @@ optional arguments:
 
 ## Syntax Examples
 
-### Order & download images using an AOI (Option 1)
+### Order & download images using an AOI (Process 1)
 
 ```python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson"```
 
@@ -452,7 +452,7 @@ optional arguments:
 
 ### Order & download only 2 images from search with priority level 'low' in silent mode
 
-```python eodms_orderdownload.py -u user -p passwrd -i "C:\TEMP\aoi.geojson" -max 2 -l low -s```
+```python eodms_orderdownload.py -u user -p passwrd -i "C:\TEMP\aoi.geojson" -max 2 -pri low -s```
 
 ### Order & download only 5 images with maximum number of images per order at 2
 
