@@ -64,12 +64,12 @@ Once the orders have been submitted, the script will continue to run until the i
 
 Once the images are ready for download, they will be downloaded to the "downloads" folder in a folder with the date and time the script was started (ex: "20201215_165428").
 	
-> **NOTE**: A different "downloads" folder can be set in the "[config.ini" file](config).
+> **NOTE**: A different "downloads" folder can be set in the "[config.ini" file](Config-File#username).
 
 > **NOTE**: If the image file already exists in the download location, it will not be downloaded again.
 
 ### Results
 
-When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Option 3](Option-3)).
+When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Process 3](Process-3)).
 
 If you entered an output geospatial file in Step 8, the file should exist in the path you specified.
