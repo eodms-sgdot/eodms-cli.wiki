@@ -95,6 +95,12 @@ Here is a quick list of parameters for the script:
 		<td>All</td>
 		<td>Sets process to silent which supresses all questions.</td>
 	</tr>
+        <tr>
+		<td><a href="#no-ordering">No Ordering</a></td>
+		<td><code>-nord --no_order</code></td>
+		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-5">5</a></td>
+		<td>Determines whether ordering and downloading should occur or not.</td>
+	</tr>
 	<tr>
 		<td><a href="#version">Version</a></td>
 		<td><code>-u --username</code></td>
@@ -375,7 +381,11 @@ Determines whether to download from AWS (only applies to Radarsat-1 imagery).
 
 ## Silent
 
-Sets process to silent which supresses all questions. 
+Sets process to silent which suppresses all questions. 
+
+## No Ordering
+
+Determines whether ordering and downloading should occur or not.
 
 ## Version
 
@@ -384,56 +394,62 @@ Prints the version of the script.
 ## Help
 
 ```
-usage: eodms_orderdownload.py [-h] [-u USERNAME] [-p PASSWORD] [-i INPUT]
-                              [-c COLLECTIONS] [-f FILTERS] [-l PRIORITY]
-                              [-d DATES] [-m MAXIMUM] [-r PROCESS] [-o OUTPUT]
-                              [-s]
+Usage: eodms_orderdownload.py [OPTIONS]
 
-Search & Order EODMS products.
+  Search & Order EODMS products.
 
-optional arguments:
-  -h, --help            show this help message and exit
-  -u USERNAME, --username USERNAME
-                        The username of the EODMS account used for authentication.
-  -p PASSWORD, --password PASSWORD
-                        The password of the EODMS account used for authentication.
-  -i INPUT, --input INPUT
-                        An input file, can either be an AOI or a CSV file
-                            exported from the EODMS UI. Valid AOI formats are GeoJSON,
-                            KML or Shapefile (Shapefile requires the GDAL Python package).
-  -c COLLECTIONS, --collections COLLECTIONS
-                        The collection of the images being ordered
-                            (separate multiple collections with a comma).
-  -f FILTERS, --filters FILTERS
-                        A list of filters for a specific collection.
-  -l PRIORITY, --priority PRIORITY
-                        The priority level of the order.
-                        One of "Low", "Medium", "High" or "Urgent" (default "Medium").
-  -d DATES, --dates DATES
-                        The date ranges for the search.
-  -m MAXIMUM, --maximum MAXIMUM
-                        The maximum number of images to order and download
-                            and the maximum number of images per order, separated by a colon.
-  -r PROCESS, --process PROCESS
-                        The type of process to run from this list of options:
-                        - full: Search, order & download images using an AOI
-                        - order_csv: Order & download images using EODMS UI search results (CSV file)
-                        - download_only: Download existing orders using a CSV file
-                                from a previous order/download process (files found under "results"
-                                folder)
-                        - search_only: Run only a search based on an AOI and input parameters
-  -o OUTPUT, --output OUTPUT
-                        The output file path containing the results in a geospatial format.
-                        The output parameter can be:
-                        - None (empty): No output will be created (a results CSV file will still be
-                            created in the 'results' folder)
-                        - GeoJSON: The output will be in the GeoJSON format
-                            (use extension .geojson or .json)
-                        - KML: The output will be in KML format (use extension .kml) (requires GDAL Python package)
-                        - GML: The output will be in GML format (use extension .gml) (requires GDAL Python package)
-                        - Shapefile: The output will be ESRI Shapefile (requires GDAL Python package)
-                            (use extension .shp)
-  -s, --silent          Sets process to silent which supresses all questions.
+Options:
+  -u, --username TEXT        The username of the EODMS account used for
+                             authentication.
+  -p, --password TEXT        The password of the EODMS account used for
+                             authentication.
+  -prc, -r, --process TEXT   The type of process to run from this list of
+                             options: - full: Search, order & download images
+                             using an AOI and/or filters - order_csv: Order &
+                             download images using EODMS UI search results
+                             (CSV file) - download_only: Download existing
+                             orders using a CSV file          from a previous
+                             order/download process (files found under
+                             "results"          folder) - search_only: Run
+                             only a search based on an AOI and/or filters -
+                             record_id: Order and download a single or set of
+                             images using Record IDs
+  -i, --input TEXT           An input file (can either be an AOI, a CSV file
+                             exported from the EODMS UI), a WKT feature or a
+                             set of Record IDs. Valid AOI formats are GeoJSON,
+                             KML or Shapefile (Shapefile requires the GDAL
+                             Python package).
+  -c, --collections TEXT     The collection of the images being ordered
+                             (separate multiple collections with a comma).
+  -f, --filters TEXT         A list of filters for a specific collection.
+  -d, --dates TEXT           The date ranges for the search.
+  -max, -m, --maximum TEXT   The maximum number of images to order and
+                             download and the maximum number of images per
+                             order, separated by a colon.
+  -pri, -l, --priority TEXT  The priority level of the order. One of "Low",
+                             "Medium", "High" or "Urgent" (default "Medium").
+  -o, --output TEXT          The output file path containing the results in a
+                             geospatial format. The output parameter can be: -
+                             None (empty): No output will be created (a
+                             results CSV file will still be     created in the
+                             'results' folder) - GeoJSON: The output will be
+                             in the GeoJSON format     (use extension .geojson
+                             or .json) - KML: The output will be in KML format
+                             (use extension .kml) (requires GDAL Python
+                             package) - GML: The output will be in GML format
+                             (use extension .gml) (requires GDAL Python
+                             package) - Shapefile: The output will be ESRI
+                             Shapefile (requires GDAL Python package)     (use
+                             extension .shp)
+  -cf, --csv_fields TEXT     The fields in the input CSV file used to get
+                             images.
+  -a, --aws                  Determines whether to download from AWS (only
+                             applies to Radarsat-1 imagery).
+  -s, --silent               Sets process to silent which supresses all
+                             questions.
+  -nord, --no_order          If set, no ordering and downloading will occur.
+  -v, --version              Prints the version of the script.
+  -h, --help                 Show this message and exit.
 ```
 
 ## Syntax Examples
