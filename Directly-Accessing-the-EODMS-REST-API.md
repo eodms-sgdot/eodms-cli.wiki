@@ -826,7 +826,8 @@ All parameters are optional, however, be aware that they work across the entire 
 
 | Parameter        | Description                                                                                                    |
 |------------------|----------------------------------------------------------------------------------------------------------------|
-| *itemId*         | This is the ID of an item for which the status is desired, as in the response to ```POST /order``` (optional). |
+| *itemId*         | This is the Order Item ID of an item for which the status is desired, as in the response to ```POST /order``` (optional). |
+| *orderId*        | The Order ID of an order for which the status is desired (optional). |
 | *dtstart, dtend* | These two parameters can be set to date/time values (see [Date/Time Format](#datetime-format)) to control the oldest and/or newest order status that will be returned. It is an error to specify just one of *dtstart* and *dtend*; either both must be specified or neither can be. |
 | *maxOrders*      | The maximum number of orders to include in the results. |
 
