@@ -102,7 +102,14 @@ Here is a quick list of parameters for the script:
 		<td><code>-a --aws</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a>, <a href="Process-5">5</a></td>
                 <td>Optional (default: False)</td>
-		<td>Determines whether to download from AWS (only applies to Radarsat-1 imagery).</td>
+		<td>Determines whether to download from the Radarsat-1 Open Data Registry on AWS (only applies to Radarsat-1 imagery).</td>
+	</tr>
+        <tr>
+		<td><a href="#overlap">Percentage Overlap</a></td>
+		<td><code>-ov --overlap</code></td>
+		<td><a href="Process-1">1</a>, <a href="Process-3">3</a>, <a href="Process-4">4</a></td>
+                <td>Optional (default: None)</td>
+		<td>The minimum percentage of overlap between the AOI and images (if no AOI specified, this parameter is ignored).</td>
 	</tr>
 	<tr>
 		<td><a href="#silent">Silent</a></td>
@@ -122,14 +129,14 @@ Here is a quick list of parameters for the script:
 		<td><a href="#version">Version</a></td>
 		<td><code>-v --version</code></td>
 		<td>N/A</td>
-                <td>Optional (default: N/A)</td>
+                <td>Optional</td>
 		<td>Prints the version of the script.</td>
 	</tr>
 	<tr>
 		<td><a href="#help">Help</a></td>
 		<td><code>-h --help</code></td>
 		<td>N/A</td>
-                <td>N/A</td>
+                <td>Optional</td>
 		<td>Shows help for the eodms_orderdownload script.</td>
 	</tr>
 </table>
@@ -397,6 +404,14 @@ The fields in the input CSV file used to get images. This only applies to Proces
 ## AWS
 
 Determines whether to download from AWS (only applies to Radarsat-1 imagery).
+
+## Overlap
+
+The minimum percentage of overlap between AOI and images (if no AOI specified, this parameter is ignored).
+
+### Syntax Example
+
+```-ov 30```
 
 ## Silent
 
