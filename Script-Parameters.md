@@ -448,13 +448,13 @@ Options:
                              only a search based on an AOI and/or filters -
                              record_id: Order and download a single or set of
                              images using Record IDs
-  -i, --input TEXT           An input file (can either be an AOI, a CSV file
+  -c, --collections TEXT     The collection of the images being ordered
+                             (separate multiple collections with a comma).
+  -i, --input_val TEXT       An input file (can either be an AOI, a CSV file
                              exported from the EODMS UI), a WKT feature or a
                              set of Record IDs. Valid AOI formats are GeoJSON,
                              KML or Shapefile (Shapefile requires the GDAL
                              Python package).
-  -c, --collections TEXT     The collection of the images being ordered
-                             (separate multiple collections with a comma).
   -f, --filters TEXT         A list of filters for a specific collection.
   -d, --dates TEXT           The date ranges for the search.
   -max, -m, --maximum TEXT   The maximum number of images to order and
@@ -469,16 +469,19 @@ Options:
                              'results' folder) - GeoJSON: The output will be
                              in the GeoJSON format     (use extension .geojson
                              or .json) - KML: The output will be in KML format
-                             (use extension .kml) (requires GDAL Python
-                             package) - GML: The output will be in GML format
-                             (use extension .gml) (requires GDAL Python
-                             package) - Shapefile: The output will be ESRI
-                             Shapefile (requires GDAL Python package)     (use
-                             extension .shp)
+                             (use extension .kml) (requires GDAL
+                             Python package) - GML: The output will be in GML
+                             format (use extension .gml) (requires GDAL
+                             Python package) - Shapefile: The output will be
+                             ESRI Shapefile (requires GDAL Python package)
+                             (use extension .shp)
   -cf, --csv_fields TEXT     The fields in the input CSV file used to get
                              images.
   -a, --aws                  Determines whether to download from AWS (only
                              applies to Radarsat-1 imagery).
+  -ov, --overlap TEXT        The minimum percentage of overlap between AOI and
+                             images (if no AOI specified, this parameter is
+                             ignored).
   -s, --silent               Sets process to silent which supresses all
                              questions.
   -nord, --no_order          If set, no ordering and downloading will occur.
