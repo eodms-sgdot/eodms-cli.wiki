@@ -13,6 +13,9 @@ Here is a quick list of parameters for the script:
 		<td style="text-align: center;">
 			<b>Process</b>
 		</td>
+                <td style="text-align: center;">
+			<b>Required/Optional</b>
+		</td>
 		<td style="text-align: center;">
 			<b>Description</b>
 		</td>
@@ -21,96 +24,112 @@ Here is a quick list of parameters for the script:
 		<td><a href="#username--password">Username</a></td>
 		<td><code>-u --username</code></td>
 		<td>All</td>
-		<td>The username of the EODMS account used for authentication.</td>
+                <td>Required</td>
+		<td>The username of the EODMS account used for authentication. User will not be prompted if username in config.ini.</td>
 	</tr>
 	<tr>
 		<td><a href="#username--password">Password</a></td>
 		<td><code>-p --password</code></td>
 		<td>All</td>
-		<td>The password of the EODMS account used for authentication.</td>
-	</tr>
-	<tr>
-		<td><a href="#process">Process</a></td>
-		<td><code>-r -prc --process</code></td>
-		<td>All</td>
-		<td>The type of process to run.</td>
-	</tr>
-	<tr>
-		<td><a href="#input-file">Input File</a></td>
-		<td><code>-i --input</code></td>
-		<td>1-4</td>
-		<td>The input file, either a geospatial file or a CSV file.</td>
+                <td>Required</td>
+		<td>The password of the EODMS account used for authentication. User will not be prompted if username in config.ini.</td>
 	</tr>
 	<tr>
 		<td><a href="#collections">Collections</a></td>
 		<td><code>-c --collections</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
-		<td>The collection of the images being ordered.</td>
+                <td>Required</td>
+		<td>The collection of the images being ordered (required).</td>
+	</tr>
+	<tr>
+		<td><a href="#process">Process</a></td>
+		<td><code>-r -prc --process</code></td>
+		<td>All</td>
+                <td>Optional (default: full)</td>
+		<td>The type of process to run.</td>
+	</tr>
+        <tr>
+		<td><a href="#input-file">Input File</a></td>
+		<td><code>-i --input</code></td>
+		<td>1-4</td>
+                <td>Optional (default: None)</td>
+		<td>The input file, either a geospatial file or a CSV file.</td>
 	</tr>
 	<tr>
 		<td><a href="#filters">Filters</a></td>
 		<td><code>-f --filters</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
+                <td>Optional (default: None)</td>
 		<td>Used to set available filters to narrow image search results for ordering/downloading.</td>
 	</tr>
 	<tr>
 		<td><a href="#date-range">Date Range</a></td>
 		<td><code>-d --dates</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
+                <td>Optional (default: None)</td>
 		<td>The date range for the query.</td>
 	</tr>
 	<tr>
 		<td><a href="#maximums">Maximums</a></td>
 		<td><code>-m -max --maximum</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-2">2</a></td>
+                <td>Optional (default: None)</td>
 		<td>The maximum number of images to order and download and the maximum number of images per order.</td>
 	</tr>
 	<tr>
 		<td><a href="#priority-level">Priority Level</a></td>
 		<td><code>-l -pri --priority</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a>, <a href="Process-5">5</a></td>
+                <td>Optional (default: Medium)</td>
 		<td>The priority level for the orders.</td>
 	</tr>
 	<tr>
 		<td><a href="#output-geospatial-file">Output Geospatial File</a></td>
 		<td><code>-o --output</code></td>
 		<td>All</td>
+                <td>Optional (default: None)</td>
 		<td>The output file path containing the results in a geospatial format.</td>
 	</tr>
 	<tr>
 		<td><a href="#csv-fields">CSV Fields</a></td>
 		<td><code>-cf --csv_fields</code></td>
 		<td><a href="Process-2">2</a></td>
+                <td>Required for Process 2</td>
 		<td>The fields in the input CSV file used to get images.</td>
 	</tr>
 	<tr>
 		<td><a href="#aws">AWS</a></td>
 		<td><code>-a --aws</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a>, <a href="Process-5">5</a></td>
+                <td>Optional (default: False)</td>
 		<td>Determines whether to download from AWS (only applies to Radarsat-1 imagery).</td>
 	</tr>
 	<tr>
 		<td><a href="#silent">Silent</a></td>
 		<td><code>-s --silent</code></td>
 		<td>All</td>
-		<td>Sets process to silent which supresses all questions.</td>
+                <td>Optional (default: False)</td>
+		<td>Sets process to silent which suppresses all questions.</td>
 	</tr>
         <tr>
 		<td><a href="#no-ordering">No Ordering</a></td>
 		<td><code>-nord --no_order</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-5">5</a></td>
+                <td>Optional (default: False)</td>
 		<td>Determines whether ordering and downloading should occur or not.</td>
 	</tr>
 	<tr>
 		<td><a href="#version">Version</a></td>
-		<td><code>-u --username</code></td>
+		<td><code>-v --version</code></td>
 		<td>N/A</td>
+                <td>Optional (default: N/A)</td>
 		<td>Prints the version of the script.</td>
 	</tr>
 	<tr>
 		<td><a href="#help">Help</a></td>
 		<td><code>-h --help</code></td>
 		<td>N/A</td>
+                <td>N/A</td>
 		<td>Shows help for the eodms_orderdownload script.</td>
 	</tr>
 </table>
