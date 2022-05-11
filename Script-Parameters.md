@@ -403,7 +403,7 @@ The fields in the input CSV file used to get images. This only applies to Proces
 
 ## AWS
 
-Determines whether to download from AWS (only applies to Radarsat-1 imagery).
+Determines whether to download from the Radarsat-1 Open Data Registry on AWS (only applies to Radarsat-1 imagery).
 
 ## Overlap
 
