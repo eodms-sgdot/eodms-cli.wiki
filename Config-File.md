@@ -1,4 +1,4 @@
-The **config.ini** file is located in the same folder as the eodms_orderdownload.py script.
+The **config.ini** file is located in the home folder under .eodms (/~/.eodms/config.ini in Linux, %USERPROFILE%/.eodms/config.ini in Windows).
 
 ## Config Entries
 
