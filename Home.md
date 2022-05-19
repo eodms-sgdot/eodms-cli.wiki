@@ -1,4 +1,4 @@
-# Welcome to the EODMS Command-line Interface (CLI) wiki!
+# Welcome to the EODMS Command-line Interface wiki!
 
 The EODMS exposes an HTTP/HTTPS application programming interface (API) for third-party application developers to make use of its services. This interface is based on REST (REpresentational State Transfer) principles, a fundamental paradigm of the World Wide Web.
 
