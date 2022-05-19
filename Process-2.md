@@ -12,9 +12,9 @@ Before running the script:
 
 To start the script, you can do one of the following:
 
-- Run the **eodms_orderdownload.bat** file.
-- Drag-and-drop the CSV file onto the **eodms_orderdownload.bat** file (this will skip Step 5).
-- Run ```python eodms_orderdownload.py``` in a command-prompt or terminal (or ```python3 eodms_orderdownload.py``` if you have multiple installs of Python).
+- Run the **eodms_cli.bat** file.
+- Drag-and-drop the CSV file onto the **eodms_cli.bat** file (this will skip Step 5).
+- Run ```python eodms_cli.py``` in a command-prompt or terminal (or ```python3 eodms_cli.py``` if you have multiple installs of Python).
 
 > **NOTE**: If you would like to use a shapefile, install the **GDAL Python package** before running the script.
 
@@ -22,7 +22,7 @@ To start the script, you can do one of the following:
 
 Enter your username and password when prompted. 
 
-You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[config.ini file](Config-File#username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](Config-File#username), leaving the keys with equal signs, and the script will prompt you again.
+You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[/~/.eodms/config.ini file](Config-File#username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](Config-File#username), leaving the keys with equal signs, and the script will prompt you again.
 
 ## Step 4 - Choose Process Option
 
@@ -64,12 +64,12 @@ Once the orders have been submitted, the script will continue to run until the i
 
 Once the images are ready for download, they will be downloaded to the "downloads" folder in a folder with the date and time the script was started (ex: "20201215_165428").
 	
-> **NOTE**: A different "downloads" folder can be set in the "[config.ini" file](Config-File#username).
+> **NOTE**: A different "downloads" folder can be set in the "[/~/.eodms/config.ini" file](Config-File#username).
 
 > **NOTE**: If the image file already exists in the download location, it will not be downloaded again.
 
 ### Results
 
-When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Process 3](Process-3)).
+When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Process 5](Process-5)).
 
 If you entered an output geospatial file in Step 8, the file should exist in the path you specified.
