@@ -513,7 +513,7 @@ Options:
   -dn, --downloads TEXT      The path where the images will be downloaded.
                              Overrides the downloads parameter in the
                              configuration file.
-  -s, --silent               Sets process to silent which supresses all
+  -s, --silent               Sets process to silent which suppresses all
                              questions.
   -v, --version              Prints the version of the script.
   -h, --help                 Show this message and exit.
@@ -543,7 +543,7 @@ Options:
 
 ### Download existing orders using CSV from a previous session in silent mode
 
-<pre><code>python eodms_cli.py -u user -p passwrd -i "C:\eodms-rapi-orderdownload\results\20201214_155904_Results.csv" -prc download_results -s</code></pre>
+<pre><code>python eodms_cli.py -u user -p passwrd -i "C:\eodms-cli\results\20201214_155904_Results.csv" -prc download_results -s</code></pre>
 
 ### Search for images acquired in the last 24 hours and save results to geospatial file
 
