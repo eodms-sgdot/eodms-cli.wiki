@@ -10,7 +10,7 @@ The **eodms_cli** Python script provides a command-line interface to search, ord
 - Usage:
 	- [Process 1 - Search, order & download images using an AOI and/or filters](Process-1)
 	- [Process 2 - Order & download images using EODMS UI search results](Process-2)
-        - [Process 3 - Order and download a single or set of images using Record IDs](Process-3)
+	- [Process 3 - Order and download a single or set of images using Record IDs](Process-3)
 	- [Process 4 - Downloads order items with status AVAILABLE_FOR_DOWNLOAD](Process-4)
 	- [Process 5 - Download existing orders using a CSV file from a previous order/download process](Process-3)
 - [Script Parameters](Script-Parameters)
