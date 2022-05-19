@@ -1,7 +1,7 @@
 The **config.ini** file is located in the home folder under .eodms.
 
-- /~/.eodms/config.ini in Linux
-- %USERPROFILE%/.eodms/config.ini in Windows
+- */~/.eodms/config.ini* in Linux
+- *%USERPROFILE%/.eodms/config.ini* in Windows
 
 ## Config Entries
 
