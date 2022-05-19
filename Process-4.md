@@ -1,4 +1,4 @@
-# Run Only a Search Based On AOI and Input Parameters
+# Downloads Order Items with Status AVAILABLE_FOR_DOWNLOAD
 
 ## Step 1 - Start Script
 
