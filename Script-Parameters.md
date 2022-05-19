@@ -155,6 +155,10 @@ Here is a quick list of parameters for the script:
 	</tr>
 </table>
 
+## Configure
+
+This parameter is run by itself to prompt the user to update options in the [/~/.eodms/config.ini]() file.
+
 ## Username & Password
 
 The username & password from an EODMS account.
@@ -448,11 +452,13 @@ Prints the version of the script.
 ## Help
 
 ```
-Usage: eodms_orderdownload.py [OPTIONS]
+Usage: eodms_cli.py [OPTIONS]
 
   Search & Order EODMS products.
 
 Options:
+  --configure                Runs the configuration setup allowing the user to
+                             enter configuration values.
   -u, --username TEXT        The username of the EODMS account used for
                              authentication.
   -p, --password TEXT        The password of the EODMS account used for
@@ -461,20 +467,21 @@ Options:
                              options: - full: Search, order & download images
                              using an AOI and/or filters - order_csv: Order &
                              download images using EODMS UI search results
-                             (CSV file) - download_only: Download existing
-                             orders using a CSV file          from a previous
-                             order/download process (files found under
-                             "results"          folder) - search_only: Run
-                             only a search based on an AOI and/or filters -
-                             record_id: Order and download a single or set of
-                             images using Record IDs
-  -c, --collections TEXT     The collection of the images being ordered
-                             (separate multiple collections with a comma).
+                             (CSV file) - record_id: Order and download a
+                             single or set of images using Record IDs -
+                             download_available: Downloads order items with
+                             status AVAILABLE_FOR_DOWNLOAD - download_results:
+                             Download existing orders using a CSV
+                             file from a previous order/download process
+                             (files found                  under "results"
+                             folder)
   -i, --input_val TEXT       An input file (can either be an AOI, a CSV file
                              exported from the EODMS UI), a WKT feature or a
                              set of Record IDs. Valid AOI formats are GeoJSON,
                              KML or Shapefile (Shapefile requires the GDAL
                              Python package).
+  -c, --collections TEXT     The collection of the images being ordered
+                             (separate multiple collections with a comma).
   -f, --filters TEXT         A list of filters for a specific collection.
   -d, --dates TEXT           The date ranges for the search.
   -max, -m, --maximum TEXT   The maximum number of images to order and
@@ -502,9 +509,12 @@ Options:
   -ov, --overlap TEXT        The minimum percentage of overlap between AOI and
                              images (if no AOI specified, this parameter is
                              ignored).
+  -nord, --no_order          If set, no ordering and downloading will occur.
+  -dn, --downloads TEXT      The path where the images will be downloaded.
+                             Overrides the downloads parameter in the
+                             configuration file.
   -s, --silent               Sets process to silent which supresses all
                              questions.
-  -nord, --no_order          If set, no ordering and downloading will occur.
   -v, --version              Prints the version of the script.
   -h, --help                 Show this message and exit.
 ```
@@ -513,36 +523,36 @@ Options:
 
 ### Order & download images using an AOI (Process 1)
 
-<pre><code>python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson"</code></pre>
+<pre><code>python eodms_cli.py -i "C:\TEMP\aoi.geojson"</code></pre>
 
 ### Order & download images using an EODMS search results CSV file (Option 2)
 
-<pre><code>python eodms_orderdownload.py -i "C:\TEMP\Results.csv" -prc order_csv</code></pre>
+<pre><code>python eodms_cli.py -i "C:\TEMP\Results.csv" -prc order_csv</code></pre>
 
 ### Order & download RCM images within date range
 
-<pre><code>python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson" -d 20201019-20201119 -c RCM</code></pre>
+<pre><code>python eodms_cli.py -i "C:\TEMP\aoi.geojson" -d 20201019-20201119 -c RCM</code></pre>
 
 ### Order & download only 2 images from search with priority level 'low' in silent mode
 
-<pre><code>python eodms_orderdownload.py -u user -p passwrd -i "C:\TEMP\aoi.geojson" -max 2 -pri low -s</code></pre>
+<pre><code>python eodms_cli.py -u user -p passwrd -i "C:\TEMP\aoi.geojson" -max 2 -pri low -s</code></pre>
 
 ### Order & download only 5 images with maximum number of images per order at 2
 
-<pre><code>python eodms_orderdownload.py -i "C:\TEMP\aoi.geojson" -max 5:2</code></pre>
+<pre><code>python eodms_cli.py -i "C:\TEMP\aoi.geojson" -max 5:2</code></pre>
 
 ### Download existing orders using CSV from a previous session in silent mode
 
-<pre><code>python eodms_orderdownload.py -u user -p passwrd -i "C:\eodms-rapi-orderdownload\results\20201214_155904_Results.csv" -prc download_only -s</code></pre>
+<pre><code>python eodms_cli.py -u user -p passwrd -i "C:\eodms-rapi-orderdownload\results\20201214_155904_Results.csv" -prc download_results -s</code></pre>
 
 ### Search for images acquired in the last 24 hours and save results to geospatial file
 
-<pre><code>python eodms_orderdownload.py -c "RCM Image Products" -d "24 hours" -i C:\TEMP\aoi.geojson -prc search_only -o C:\TEMP\results.geojson -s</code></pre>
+<pre><code>python eodms_cli.py -c "RCM Image Products" -d "24 hours" -i C:\TEMP\aoi.geojson -nord -o C:\TEMP\results.geojson -s</code></pre>
 
 ### Search for RCM images with incidence angles less than or equal to 20 and Radarsat-1 images with no filters
 
-<pre><code>python eodms_orderdownload.py -c "RCM Image Products","Radarsat1" -i C:\TEMP\aoi.geojson -f "RCM.INCIDENCE_ANGLE<=20" -prc search_only -s</code></pre>
+<pre><code>python eodms_cli.py -c "RCM Image Products","Radarsat1" -i C:\TEMP\aoi.geojson -f "RCM.INCIDENCE_ANGLE<=20" -nord -s</code></pre>
 
 ### Search for RCM images with Order Keys containing OK number 1352580
 
-<pre><code>python eodms_orderdownload.py -c "RCM Image Products" -i C:\TEMP\aoi.geojson -f "ORDER_KEY LIKE %1352580%" -prc search_only -s</code></pre>
+<pre><code>python eodms_cli.py -c "RCM Image Products" -i C:\TEMP\aoi.geojson -f "ORDER_KEY LIKE %1352580%" -nord -s</code></pre>
