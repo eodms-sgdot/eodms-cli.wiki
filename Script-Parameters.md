@@ -20,6 +20,13 @@ Here is a quick list of parameters for the script:
 			<b>Description</b>
 		</td>
 	</tr>
+        <tr>
+		<td><a href="#configure">Configure</a></td>
+		<td><code>--configure</code></td>
+		<td>N/A</td>
+                <td>N/A</td>
+		<td>The parameter is run by itself to prompt the user to update options in the /~/.eodms/config.ini file.</td>
+	</tr>
 	<tr>
 		<td><a href="#username--password">Username</a></td>
 		<td><code>-u --username</code></td>
@@ -107,9 +114,23 @@ Here is a quick list of parameters for the script:
         <tr>
 		<td><a href="#overlap">Percentage Overlap</a></td>
 		<td><code>-ov --overlap</code></td>
-		<td><a href="Process-1">1</a>, <a href="Process-3">3</a>, <a href="Process-4">4</a></td>
+		<td><a href="Process-1">1</a>, <a href="Process-4">4</a>, <a href="Process-5">5</a></td>
                 <td>Optional (default: None)</td>
 		<td>The minimum percentage of overlap between the AOI and images (if no AOI specified, this parameter is ignored).</td>
+	</tr>
+        <tr>
+		<td><a href="#no-ordering">No Ordering</a></td>
+		<td><code>-nord --no_order</code></td>
+		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a></td>
+                <td>Optional (default: False)</td>
+		<td>Determines whether ordering and downloading should occur or not.</td>
+	</tr>
+	<tr>
+		<td><a href="#downloads">Downloads</a></td>
+		<td><code>-dn --downloads</code></td>
+		<td>All</td>
+                <td>Optional (default: False)</td>
+		<td>Sets process to silent which suppresses all questions.</td>
 	</tr>
 	<tr>
 		<td><a href="#silent">Silent</a></td>
@@ -117,13 +138,6 @@ Here is a quick list of parameters for the script:
 		<td>All</td>
                 <td>Optional (default: False)</td>
 		<td>Sets process to silent which suppresses all questions.</td>
-	</tr>
-        <tr>
-		<td><a href="#no-ordering">No Ordering</a></td>
-		<td><code>-nord --no_order</code></td>
-		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-5">5</a></td>
-                <td>Optional (default: False)</td>
-		<td>Determines whether ordering and downloading should occur or not.</td>
 	</tr>
 	<tr>
 		<td><a href="#version">Version</a></td>
@@ -149,23 +163,23 @@ The username & password from an EODMS account.
 
 ```-u eodms_username -p eodms_password```
 
-> **NOTE**: Using either of these parameters will bypass the "username" and "password" values in the [config.ini file](Config).
+> **NOTE**: Using either of these parameters will bypass the "username" and "password" values in the [/~/.eodms/config.ini file](Config).
 
 ## Process
 
 The process which the script will run. The options are:
 
-| Process             | Description                                                                                                                        |
-|---------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| ```full```          | Process 1 - Search, order & download images using an AOI.                                                                          |
-| ```order_csv```     | Process 2 - Order & download images using EODMS UI search results (CSV file).                                                      |
-| ```download_only``` | Process 3 - Download existing orders using a CSV file from a previous order/download process (files found under "results" folder). |
-| ```search_only```   | Process 4 - Conducts a search on the RAPI using an AOI and input parameters. No ordering or downloading will occur.                |
-| ```record_id```     | Process 5 - Orders and downloads a specified image or a list of specified images using the Record Ids.                             |
+| Process                  | Description                                                                                                                        |
+|--------------------------|------------------------------------------------------------------------------------------------------------------------------------|
+| ```full```               | Process 1 - Search, order & download images using an AOI.                                                                          |
+| ```order_csv```          | Process 2 - Order & download images using EODMS UI search results (CSV file).                                                      |
+| ```record_id```          | Process 3 - Orders and downloads a specified image or a list of specified images using the Record Ids.                             |
+| ```download_available``` | Process 4 - Downloads order items with status AVAILABLE_FOR_DOWNLOAD.                             |
+| ```download_results```   | Process 5 - Download existing orders using a CSV file from a previous order/download process (files found under "results" folder). |
 
 ### Syntax example 
 
-```-prc search_only```
+```-prc download_results```
 
 ## Input File
 
@@ -173,13 +187,13 @@ The input file with either an relative or absolute path.
 
 Depending on the process, the input file can be:
 	
-- Processes 1 & 4: An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).
+- Processes 1: An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).
 - Process 2: A CSV file from the EODMS UI.
-- Process 3: A CSV results file from a previous session of this script.
+- Process 5: A CSV results file from a previous session of this script.
 
 ### Syntax example
 
-```-i /root/eodms-rapi-orderdownload/aoi.geojson```
+```-i /root/eodms-cli/aoi.geojson```
 
 ## Collections
 
@@ -413,13 +427,19 @@ The minimum percentage of overlap between AOI and images (if no AOI specified, t
 
 ```-ov 30```
 
-## Silent
-
-Sets process to silent which suppresses all questions. 
-
 ## No Ordering
 
 Determines whether ordering and downloading should occur or not.
+
+## Downloads
+
+The path where the images will be downloaded. This will override the downloads parameter in the configuration file.
+
+```-dn /root/downloads```
+
+## Silent
+
+Sets process to silent which suppresses all questions. 
 
 ## Version
 
