@@ -85,7 +85,7 @@ Once the orders have been submitted, the script will continue to run until the i
 
 Once the images are ready for download, they will be downloaded to the "downloads" folder in a folder with the date and time the script was started (ex: "20201215_165428").
 	
-> **NOTE**: A different "downloads" folder can be set in the "[config.ini" file](Config-File).
+> **NOTE**: A different "downloads" folder can be set in the "[/~/.eodms/config.ini" file](Config-File).
 
 > **NOTE**: If the image file already exists in the download location, it will not be downloaded again.
 
