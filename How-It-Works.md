@@ -1,20 +1,25 @@
-The **eodms_orderdownload.py** script is used to search, order and download imagery from the EODMS using the REST API (RAPI) service.
+The **eodms_cli.py** script is used to search, order and download imagery from the EODMS using the REST API (RAPI) service.
 
 ## Requirements
 
 ### Python
 
-The eodms_orderdownload.py was designed using **Python 3.7** however it has been tested successfully in Python 3.6.10. Using a version prior to Python 3.6 is not recommended as the script will not work properly.
+The eodms_cli.py was designed using **Python 3.7** however it has been tested successfully in Python 3.6.10. Using a version prior to Python 3.6 is not recommended as the script will not work properly.
 
 ### Python Packages
 
-| Package Name  | Use                                                 | URL                                     |
-|---------------|-----------------------------------------------------|-----------------------------------------|
-| py-eodms-rapi | The EODMS RAPI Python package.                      | https://pypi.org/project/py-eodms-rapi/ |
-| Requests      | Used to access the RAPI URL.                        | https://pypi.org/project/requests/      |
-| dateparser    | Used to parse a date like "24 hours".               | https://pypi.org/project/dateparser/    |
-| geomet        | Used to import WKT geometry text.                   | https://pypi.org/project/geomet/        |
-| GDAL          | (Optional) Only required when using AOI shapefiles. | https://pypi.org/project/GDAL/          |
+| Package Name    | Use                                                       | URL                                       |
+|-----------------|-----------------------------------------------------------|-------------------------------------------|
+| py-eodms-rapi   | The EODMS RAPI Python package.                            | https://pypi.org/project/py-eodms-rapi/   |
+| Requests        | Used to access the RAPI URL.                              | https://pypi.org/project/requests/        |
+| dateparser      | Used to parse a date like "24 hours".                     | https://pypi.org/project/dateparser/      |
+| geomet          | Used to import WKT geometry text.                         | https://pypi.org/project/geomet/          |
+| click           | Used for the command-line input.                          | https://pypi.org/project/click/           |
+| shapely         | Used to determine the percentage of overlap with the AOI. | https://pypi.org/project/Shapely/         |
+| python-dateutil | Used to parse dates.                                      | https://pypi.org/project/python-dateutil/ |
+| tqdm            | Used to access the RAPI and download files.               | https://pypi.org/project/tqdm/            |
+| numpy           | Used to close polygons.                                   | https://pypi.org/project/numpy/           |
+| GDAL            | (Optional) Only required when using AOI shapefiles.       | https://pypi.org/project/GDAL/            |
 
 ## Processes
 
@@ -28,15 +33,13 @@ The script has 5 processes for ordering and downloading images:
 	
 	- This option is used for ordering and downloading images already determined using the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html).
 	
-3. [Download existing orders using a CSV file from a previous order/download process](Process-3) (files found under "results" folder)
-	
-	- This option allows the user to re-download an existing set of images from a previous session (all session results are save in the "results" folder as CSV files or in a location specified in the [configuration file](#config-results)).
+3. [Order and download a single or set of images using Record IDs](Process-3)
 
-4. [Run only a search based on an AOI and/or filters](Process-4)
-	
-	- This option only searches for images using an AOI and/or a set of filters. No ordering or downloading will occur.
+4. [Downloads order items with status AVAILABLE_FOR_DOWNLOAD](Process-4)
 
-5. [Order and download a single or set of images using Record IDs](Process-5)
+5. [Download existing orders using a CSV file from a previous order/download process](Process-5)
+
+
 
 ## Input File/AOI
 
