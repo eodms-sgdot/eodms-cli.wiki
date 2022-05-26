@@ -3,6 +3,10 @@ The **config.ini** file is located in the home folder under .eodms.
 - */~/.eodms/config.ini* in **Linux**
 - *%USERPROFILE%/.eodms/config.ini* in **Windows**
 
+## Entering Values
+
+The configuration file entries can be modified by running ```python eodms_cli.py --configure```.
+
 ## Config Entries
 
 ### [Script]
