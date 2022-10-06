@@ -39,4 +39,4 @@ The output file can be GeoJSON, KML, GML or Shapefile (requires GDAL Python pack
 
 The script will get a list of order items with status AVAILABLE_FOR_DOWNLOAD and then download those images.
 
-If you entered an output geospatial file in Step 2, the file should exist in the path you specified.
+If you entered an output geospatial file in Step 6, the file should exist in the path you specified.
