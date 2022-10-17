@@ -9,9 +9,11 @@ The configuration file entries can be modified by running ```python eodms_cli.py
 
 The available options are:
 
-- **all**: Asks user for all parameters in the configuration file.
-- **\<section\>**: Asks users to enter parameters under the specified section.
-- **\<section\>.\<parameter\>=\<value\>**: Sets a <parameter> in <section> to <value>.
+| Option Syntax                       | Description                                                   | Example                                    |
+|-------------------------------------|---------------------------------------------------------------|--------------------------------------------|
+| ```all```                           | Asks user for all parameters in the configuration file.       | ```python eodms_cli.py --configure all```  |
+| ```<section>```                     | Asks users to enter parameters under the specified section.   | ```python eodms_cli.py --configure RAPI``` |
+| ```<section>.<parameter>=<value>``` | Sets a ```<parameter>``` in ```<section>``` to ```<value>```. | ```python eodms_cli.py --configure Paths.results=/tmp/logs``` |
 
 ## Config Entries
 
