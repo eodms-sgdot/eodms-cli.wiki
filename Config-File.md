@@ -32,12 +32,17 @@ The available options are:
 | results   | The folder location where the CSV files containing the download results will be placed.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, the files will be saved in a "results" folder in the script folder. | blank |
 | log       | The folder location where the log file will be saved.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, the files will be saved in a "log" folder in the script folder. | blank |
 
-### Section: [RAPI]
+### Section: [Credentials]
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | username        | The username of the EODMS account used to search, order and download.<br>Once entered, this username will always be used if no username is [specified in the command-line](Script-Parameters#username--password).<br><br>If blank, the script will prompt you for a username if no username is [specified in the command-line](Script-Parameters#username--password). The script will then ask if you want to store the username for later sessions; the username will be saved here. | blank |
 | password        | The password of the EODMS account used to search, order and download.<br>Once entered, this password will always be used if no password is [specified in the command-line](Script-Parameters#username--password).<br>The password is encrypted using Python so you can only enter the password using the script.<br><br>**DO NOT enter your password manually into this file**.<br><br>If blank, the script will prompt you for a password if no password is [specified in the command-line](Script-Parameters#username--password). The script will then ask if you want to store the password for later sessions; the password will be saved here. | blank |
+
+### Section: [RAPI]
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
 | access_attempts | The number of times the script will attempt to send a query to the RAPI before the script exits. | 4 |
 | max_results     | The maximum number of results to search in the RAPI. | 1000 |
 | timeout_query   | The total timeout time, in seconds, for queries to the RAPI. | 120.0 |
