@@ -17,14 +17,14 @@ The available options are:
 
 ## Config Entries
 
-### [Script]
+### Section: [Script]
 
 | Parameter      | Description | Default |
 |----------------|-------------|---------|
 | keep_results   | The most recent time to keep the files in the results folder.<br>Must be a time interval such as '1 month', '5 days' or '1 year'.<br><br>If blank, the files will be kept indefinitely. | blank |
 | keep_downloads | The most recent time to keep the files in the downloads folder.<br>Must be a time interval such as '1 month', '5 days' or '1 year'.<br><br>If blank, the files will be kept indefinitely. | blank |
 
-### [Paths]
+### Section: [Paths]
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
@@ -32,7 +32,7 @@ The available options are:
 | results   | The folder location where the CSV files containing the download results will be placed.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, the files will be saved in a "results" folder in the script folder. | blank |
 | log       | The folder location where the log file will be saved.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, the files will be saved in a "log" folder in the script folder. | blank |
 
-### [RAPI]
+### Section: [RAPI]
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
