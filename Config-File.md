@@ -48,3 +48,4 @@ The available options are:
 | timeout_query   | The total timeout time, in seconds, for queries to the RAPI. | 120.0 |
 | timeout_order   | The total timeout time, in seconds, for orders sent to the RAPI.<br>There is a separate timeout option for orders since the time to get orders can take quite a while depending on the number of orders for the user. | 180.0 |
 | order_check_date | When checking for previously submitted orders, this date is the earliest they will be checked.<br>It can be hours, days, months or years (ex: 50 hours). | 3 days |
+| download_attempts | Maximum number of attempts to download images while waiting for orders to become AVAILABLE_FOR_DOWNLOAD (there is no limit if left blank). | blank
