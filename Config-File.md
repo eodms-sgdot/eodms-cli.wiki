@@ -5,7 +5,13 @@ The **config.ini** file is located in the home folder under .eodms.
 
 ## Entering Values
 
-The configuration file entries can be modified by running ```python eodms_cli.py --configure```.
+The configuration file entries can be modified by running ```python eodms_cli.py --configure [OPTIONS]```.
+
+The available options are:
+
+- all: Asks user for all parameters in the configuration file.
+- <section>: Asks users to enter parameters under the specified section.
+- <section>.<parameter>=<value>: Sets a <parameter> in <section> to <value>.
 
 ## Config Entries
 
