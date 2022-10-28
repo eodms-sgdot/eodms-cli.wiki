@@ -57,7 +57,7 @@ Here is a quick list of parameters for the script:
 	</tr>
         <tr>
 		<td><a href="#input-file">Input File</a></td>
-		<td><code>-i --input</code></td>
+		<td><code>-i --input_val</code></td>
 		<td>1-4</td>
                 <td>Optional (default: None)</td>
 		<td>The input file, either a geospatial file or a CSV file.</td>
@@ -98,13 +98,6 @@ Here is a quick list of parameters for the script:
 		<td>The output file path containing the results in a geospatial format.</td>
 	</tr>
 	<tr>
-		<td><a href="#csv-fields">CSV Fields</a></td>
-		<td><code>-cf --csv_fields</code></td>
-		<td><a href="Process-2">2</a></td>
-                <td>Required for Process 2</td>
-		<td>The fields in the input CSV file used to get images.</td>
-	</tr>
-	<tr>
 		<td><a href="#aws">AWS</a></td>
 		<td><code>-a --aws</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a>, <a href="Process-5">5</a></td>
@@ -117,6 +110,13 @@ Here is a quick list of parameters for the script:
 		<td><a href="Process-1">1</a>, <a href="Process-4">4</a>, <a href="Process-5">5</a></td>
                 <td>Optional (default: None)</td>
 		<td>The minimum percentage of overlap between the AOI and images (if no AOI specified, this parameter is ignored).</td>
+	</tr>
+        <tr>
+		<td><a href="#order-items">Order Items</a></td>
+		<td><code>-oid--orderitems</code></td>
+		<td><a href="Process-4">4</a></td>
+                <td>Optional (default: None)</td>
+		<td>A set of Order IDs and/or Order Item IDs. This example specifies Order IDs and Order Item IDs: 'order:151873,151872|item:1706113,1706111'</td>
 	</tr>
         <tr>
 		<td><a href="#no-ordering">No Ordering</a></td>
