@@ -113,7 +113,7 @@ Here is a quick list of parameters for the script:
 	</tr>
         <tr>
 		<td><a href="#order-items">Order Items</a></td>
-		<td><code>-oid--orderitems</code></td>
+		<td><code>-oid --orderitems</code></td>
 		<td><a href="Process-4">4</a></td>
                 <td>Optional (default: None)</td>
 		<td>A set of Order IDs and/or Order Item IDs.</td>
