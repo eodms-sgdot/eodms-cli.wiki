@@ -116,7 +116,7 @@ Here is a quick list of parameters for the script:
 		<td><code>-oid--orderitems</code></td>
 		<td><a href="Process-4">4</a></td>
                 <td>Optional (default: None)</td>
-		<td>A set of Order IDs and/or Order Item IDs. This example specifies Order IDs and Order Item IDs: <code>order:151873,151872|item:1706113,1706111</code></td>
+		<td>A set of Order IDs and/or Order Item IDs.</td>
 	</tr>
         <tr>
 		<td><a href="#no-ordering">No Ordering</a></td>
@@ -411,14 +411,6 @@ The priority level of the orders. Can either be 'Low', 'Medium', 'High' or 'Urge
 
 ```-pri low```
 
-## CSV Fields
-
-The fields in the input CSV file used to get images. This only applies to Process 2.
-
-### Syntax Example
-
-```-cf "Image Id","End Date"```
-
 ## AWS
 
 Determines whether to download from the Radarsat-1 Open Data Registry on AWS (only applies to Radarsat-1 imagery).
@@ -430,6 +422,14 @@ The minimum percentage of overlap between AOI and images (if no AOI specified, t
 ### Syntax Example
 
 ```-ov 30```
+
+## Order Items
+
+a set of Order IDs and/or Order Item IDs. This only applies to Process 4.
+
+### Syntax Example
+
+```-oid "order:151873,151872|item:1706113,1706111"```
 
 ## No Ordering
 
@@ -457,24 +457,28 @@ Usage: eodms_cli.py [OPTIONS]
   Search & Order EODMS products.
 
 Options:
-  --configure                Runs the configuration setup allowing the user to
+  --configure TEXT           Runs the configuration setup allowing the user to
                              enter configuration values.
   -u, --username TEXT        The username of the EODMS account used for
                              authentication.
   -p, --password TEXT        The password of the EODMS account used for
                              authentication.
   -prc, -r, --process TEXT   The type of process to run from this list of
-                             options: - full: Search, order & download images
-                             using an AOI and/or filters - order_csv: Order &
+                             options: - full: {'name': 'Search, order and/or
+                             download', 'desc': 'Search, order and/or download
+                             images using an AOI and/or filters'} - order_csv:
+                             {'name': 'EODMS UI Ordering', 'desc': 'Order &
                              download images using EODMS UI search results
-                             (CSV file) - record_id: Order and download a
-                             single or set of images using Record IDs -
-                             download_available: Downloads order items with
-                             status AVAILABLE_FOR_DOWNLOAD - download_results:
-                             Download existing orders using a CSV
-                             file from a previous order/download process
-                             (files found                  under "results"
-                             folder)
+                             (CSV file)'} - record_id: {'name': 'Record IDs',
+                             'desc': 'Order and download a single or set of
+                             images using Record IDs'} - download_available:
+                             {'name': 'Download Available Order Items',
+                             'desc': 'Downloads order items with status
+                             AVAILABLE_FOR_DOWNLOAD'} - download_results:
+                             {'name': 'Download EODMS-CLI Results', 'desc':
+                             'Download existing orders using a CSV file from a
+                             previous order/download process (files found
+                             under "results" folder)'}
   -i, --input_val TEXT       An input file (can either be an AOI, a CSV file
                              exported from the EODMS UI), a WKT feature or a
                              set of Record IDs. Valid AOI formats are GeoJSON,
@@ -484,9 +488,12 @@ Options:
                              (separate multiple collections with a comma).
   -f, --filters TEXT         A list of filters for a specific collection.
   -d, --dates TEXT           The date ranges for the search.
-  -max, -m, --maximum TEXT   The maximum number of images to order and
-                             download and the maximum number of images per
-                             order, separated by a colon.
+  -max, -m, --maximum TEXT   For Process 1 & 2, the maximum number of images
+                             to order and download and the maximum number of
+                             images per order, separated by a colon. For
+                             Process 4, a single value to specify the maximum
+                             number of images with status
+                             AVAILABLE_FOR_DOWNLOAD to download.
   -pri, -l, --priority TEXT  The priority level of the order. One of "Low",
                              "Medium", "High" or "Urgent" (default "Medium").
   -o, --output TEXT          The output file path containing the results in a
@@ -502,13 +509,15 @@ Options:
                              Python package) - Shapefile: The output will be
                              ESRI Shapefile (requires GDAL Python package)
                              (use extension .shp)
-  -cf, --csv_fields TEXT     The fields in the input CSV file used to get
-                             images.
   -a, --aws                  Determines whether to download from AWS (only
                              applies to Radarsat-1 imagery).
   -ov, --overlap TEXT        The minimum percentage of overlap between AOI and
                              images (if no AOI specified, this parameter is
                              ignored).
+  -oid, --orderitems TEXT    For Process 4, a set of Order IDs and/or Order
+                             Item IDs. This example specifies Order IDs and
+                             Order Item IDs:
+                             'order:151873,151872|item:1706113,1706111'
   -nord, --no_order          If set, no ordering and downloading will occur.
   -dn, --downloads TEXT      The path where the images will be downloaded.
                              Overrides the downloads parameter in the
