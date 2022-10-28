@@ -116,7 +116,7 @@ Here is a quick list of parameters for the script:
 		<td><code>-oid--orderitems</code></td>
 		<td><a href="Process-4">4</a></td>
                 <td>Optional (default: None)</td>
-		<td>A set of Order IDs and/or Order Item IDs. This example specifies Order IDs and Order Item IDs: 'order:151873,151872|item:1706113,1706111'</td>
+		<td>A set of Order IDs and/or Order Item IDs. This example specifies Order IDs and Order Item IDs: <code>order:151873,151872|item:1706113,1706111</code></td>
 	</tr>
         <tr>
 		<td><a href="#no-ordering">No Ordering</a></td>
