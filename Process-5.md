@@ -4,9 +4,9 @@
 
 To start the script, you can do one of the following:
 
-- Run the **eodms-cli.bat** file.
+- Run the **eodms_cli.bat** file.
 - Drag-and-drop a CSV file from a previous session (default location is in 'results' folder) onto the **eodms_orderdownload.bat** file (this will skip Step 4).
-- Run ```python eodms_orderdownload.py``` in a command-prompt or terminal (or ```python3 eodms_orderdownload.py``` if you have multiple installs of Python).
+- Run ```python eodms_cli.py``` in a command-prompt or terminal (or ```python3 eodms_cli.py``` if you have multiple installs of Python).
 
 > **NOTE**: If you would like to use a shapefile, install the **GDAL Python package** before running the script.
 
