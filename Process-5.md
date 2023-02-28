@@ -4,7 +4,7 @@
 
 To start the script, you can do one of the following:
 
-- Run the **eodms_orderdownload.bat** file.
+- Run the **eodms-cli.bat** file.
 - Drag-and-drop a CSV file from a previous session (default location is in 'results' folder) onto the **eodms_orderdownload.bat** file (this will skip Step 4).
 - Run ```python eodms_orderdownload.py``` in a command-prompt or terminal (or ```python3 eodms_orderdownload.py``` if you have multiple installs of Python).
 
