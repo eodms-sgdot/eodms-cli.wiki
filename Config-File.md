@@ -19,6 +19,12 @@ The available options are:
 
 To change the credentials stored in the configuration file, run ```python eodms_cli.py --configure credentials```. When prompted, enter the username for your EODMS account and the password.
 
+```batch
+->> Username of the eodms account used to access the rapi (username) [default from file]:
+
+->> Password of the eodms account used to access the rapi:
+```
+
 ## Config Entries
 
 ### Section: [Script]
