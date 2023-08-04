@@ -15,6 +15,10 @@ The available options are:
 | ```<section>```                     | Asks users to enter parameters under the specified section.   | ```python eodms_cli.py --configure RAPI``` |
 | ```<section>.<parameter>=<value>``` | Sets a ```<parameter>``` in ```<section>``` to ```<value>```. | ```python eodms_cli.py --configure Paths.results=/tmp/logs``` |
 
+## Set Credentials
+
+To change the credentials stored in the configuration file, run ```python eodms_cli.py --configure credentials```. When prompted, enter the username for your EODMS account and the password.
+
 ## Config Entries
 
 ### Section: [Script]
