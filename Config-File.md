@@ -32,8 +32,8 @@ To change the credentials stored in the configuration file, run ```python eodms_
 | Parameter      | Description | Default | CLI Example |
 |----------------|-------------|---------|-------------|
 | keep_results   | The most recent time to keep the files in the results folder.<br>Must be a time interval such as '1 month', '5 days' or '1 year'.<br><br>If blank, the files will be kept indefinitely. | blank | ```python eodms_cli.py --configure Script.keep_results="1 year"```
-| keep_downloads | The most recent time to keep the files in the downloads folder.<br>Must be a time interval such as '1 month', '5 days' or '1 year'.<br><br>If blank, the files will be kept indefinitely. | blank |
-| colourize      | Determines whether to use colours in the cli output | True |
+| keep_downloads | The most recent time to keep the files in the downloads folder.<br>Must be a time interval such as '1 month', '5 days' or '1 year'.<br><br>If blank, the files will be kept indefinitely. | blank | ```python eodms_cli.py --configure Script.keep_downloads="1 year"```
+| colourize      | Determines whether to use colours in the cli output | True | ```python eodms_cli.py --configure Script.colourize=False```
 
 ### Section: [Paths]
 
