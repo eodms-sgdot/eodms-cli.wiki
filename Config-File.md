@@ -39,9 +39,9 @@ To change the credentials stored in the configuration file, run ```python eodms_
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| downloads | The folder location where the images will be downloaded.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, files will be saved in a "downloads" folder in the script folder. | blank |
-| results   | The folder location where the CSV files containing the download results will be placed.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, the files will be saved in a "results" folder in the script folder. | blank |
-| log       | The folder location where the log file will be saved.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, the files will be saved in a "log" folder in the script folder. | blank |
+| downloads | The folder location where the images will be downloaded.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, files will be saved in a "downloads" folder in the script folder. | blank | ```python eodms_cli.py --configure Path.downloads=/tmp/downloads```
+| results   | The folder location where the CSV files containing the download results will be placed.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, the files will be saved in a "results" folder in the script folder. | blank | ```python eodms_cli.py --configure Path.results=/tmp/results```
+| log       | The folder location where the log file will be saved.<br>The path can be a relative path or absolute. If the path is relative, the folder(s) will be put into the script folder.<br><br>If blank, the files will be saved in a "log" folder in the script folder. | blank | ```python eodms_cli.py --configure Path.log=/tmp/logs```
 
 ### Section: [Credentials]
 
