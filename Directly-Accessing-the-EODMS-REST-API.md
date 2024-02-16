@@ -118,6 +118,7 @@
     - [Example 4 - RCM Images Intersecting AOI](#example-4---rcm-images-intersecting-aoi)
     - [Example 5 - Radarsat-1 Images Intersecting AOI](#example-5---radarsat-1-images-intersecting-aoi)
     - [Example 6 - RCM Images with Specific Incidence Angles](#example-6---rcm-images-with-specific-incidence-angles)
+    - [Example 7 - Hit Count](#example-7---hit-count)
 
 # REST API (RAPI) Documentation
 
@@ -1447,7 +1448,7 @@ An example of the hit count for the previous example (#6):
 
 <table>
 	<tr>
-		<td rowspan="3"><b>Parameters:</b></td>
+		<td rowspan="4"><b>Parameters:</b></td>
 		<td>
 			<code>collection=RCMImageProducts</code>
 		</td>
