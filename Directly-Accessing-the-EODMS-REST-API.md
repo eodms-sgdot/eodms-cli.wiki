@@ -1440,3 +1440,46 @@ Search for images with a given incidence angle range:
 		</td>
 	</tr>
 </table>
+
+### Example 7 - Hit Count
+
+An example of the hit count for the previous example (#6):
+
+<table>
+	<tr>
+		<td rowspan="3"><b>Parameters:</b></td>
+		<td>
+			<code>collection=RCMImageProducts</code>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<code>query=(SENSOR_BEAM_CONFIG.INCIDENCE_LOW >= 10.0 AND SENSOR_BEAM_CONFIG.INCIDENCE_LOW < 20.0) OR (SENSOR_BEAM_CONFIG.INCIDENCE_HIGH >= 10.0 AND SENSOR_BEAM_CONFIG.INCIDENCE_HIGH < 20.0)</code>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<code>format=json</code>
+		</td>
+	</tr>
+        <tr>
+		<td>
+			<code>hitCount=true</code>
+		</td>
+	</tr>
+	<tr>
+		<td><b>URL:</b></td>
+		<td>
+			GET 
+			<a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search?collection=RCMImageProducts&query=(SENSOR_BEAM_CONFIG.INCIDENCE_LOW%20%3E%3D%2010.0%20AND%20SENSOR_BEAM_CONFIG.INCIDENCE_LOW%20%3C%2020.0)%20OR%20(SENSOR_BEAM_CONFIG.INCIDENCE_HIGH%20%3E%3D%2010.0%20AND%20SENSOR_BEAM_CONFIG.INCIDENCE_HIGH%20%3C%2020.0)&hitCount=true">
+				https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search?collection=RCMImageProducts&query=(SENSOR_BEAM_CONFIG.INCIDENCE_LOW%20%3E%3D%2010.0%20AND%20SENSOR_BEAM_CONFIG.INCIDENCE_LOW%20%3C%2020.0)%20OR%20(SENSOR_BEAM_CONFIG.INCIDENCE_HIGH%20%3E%3D%2010.0%20AND%20SENSOR_BEAM_CONFIG.INCIDENCE_HIGH%20%3C%2020.0)&hitCount=true
+			</a>
+		</td>
+	</tr>
+        <tr>
+                <td><b>Results:</b></td>
+                <td>
+
+                </td>
+        </tr>
+</table>
