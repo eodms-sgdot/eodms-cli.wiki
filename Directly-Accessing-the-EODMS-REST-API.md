@@ -116,9 +116,9 @@
     - [Example 2 - Air Photo](#example-2---air-photo)
     - [Example 3 - RCM Images within Dates](#example-3---rcm-images-within-dates)
     - [Example 4 - RCM Images Intersecting AOI](#example-4---rcm-images-intersecting-aoi)
-    - [Example 5 - Radarsat-1 Images Intersecting AOI](#example-5---radarsat-1-images-intersecting-aoi)
-    - [Example 6 - RCM Images with Specific Incidence Angles](#example-6---rcm-images-with-specific-incidence-angles)
-    - [Example 7 - Hit Count](#example-7---hit-count)
+    - [Example 5 - Hit Count](#example-5---hit-count)
+    - [Example 6 - Radarsat-1 Images Intersecting AOI](#example-6---radarsat-1-images-intersecting-aoi)
+    - [Example 7 - RCM Images with Specific Incidence Angles](#example-7---rcm-images-with-specific-incidence-angles)
 
 # REST API (RAPI) Documentation
 
@@ -1373,7 +1373,55 @@ Search for a set of RCM images that intersect an AOI and within a given date ran
 	</tr>
 </table>
 
-### Example 5 - Radarsat-1 Images Intersecting AOI
+### Example 5 - Hit Count
+
+An example of the hit count for the previous example without the date range (#4):
+
+<table>
+	<tr>
+		<td rowspan="4"><b>Parameters:</b></td>
+		<td>
+			<code>collection=RCMImageProducts</code>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<code>query=CATALOG_IMAGE.THE_GEOM_4326 INTERSECTS POLYGON ((-75 45,-75 46,-76 46,-76 45,-75 45))</code>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<code>format=json</code>
+		</td>
+	</tr>
+        <tr>
+		<td>
+			<code>hitCount=true</code>
+		</td>
+	</tr>
+	<tr>
+		<td><b>URL:</b></td>
+		<td>
+			GET 
+			<a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search?collection=RCMImageProducts&query=CATALOG_IMAGE.THE_GEOM_4326%20INTERSECTS%20POLYGON%20%28%28-75%2045%2C-75%2046%2C-76%2046%2C-76%2045%2C-75%2045%29%29&format=json&hitCount=true">
+				https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search?collection=RCMImageProducts&query=CATALOG_IMAGE.THE_GEOM_4326%20INTERSECTS%20POLYGON%20%28%28-75%2045%2C-75%2046%2C-76%2046%2C-76%2045%2C-75%2045%29%29&format=json&hitCount=true
+			</a>
+		</td>
+	</tr>
+        <tr>
+                <td><b>Results:</b></td>
+                <td><code><pre>
+                {
+    "totalResults": 0,
+    "hitCount": 3463,
+    "moreResults": false,
+    "results": []
+}
+                </pre></code></td>
+        </tr>
+</table>
+
+### Example 6 - Radarsat-1 Images Intersecting AOI
 
 Search for a set of Radarsat-1 images with geometry field that intersects an AOI with a given date range:
 
@@ -1410,7 +1458,7 @@ Search for a set of Radarsat-1 images with geometry field that intersects an AOI
 	</tr>
 </table>
 
-### Example 6 - RCM Images with Specific Incidence Angles
+### Example 7 - RCM Images with Specific Incidence Angles
 
 Search for images with a given incidence angle range:
 
@@ -1440,47 +1488,4 @@ Search for images with a given incidence angle range:
 			</a>
 		</td>
 	</tr>
-</table>
-
-### Example 7 - Hit Count
-
-An example of the hit count for the previous example (#6):
-
-<table>
-	<tr>
-		<td rowspan="4"><b>Parameters:</b></td>
-		<td>
-			<code>collection=RCMImageProducts</code>
-		</td>
-	</tr>
-	<tr>
-		<td>
-			<code>query=(SENSOR_BEAM_CONFIG.INCIDENCE_LOW >= 10.0 AND SENSOR_BEAM_CONFIG.INCIDENCE_LOW < 20.0) OR (SENSOR_BEAM_CONFIG.INCIDENCE_HIGH >= 10.0 AND SENSOR_BEAM_CONFIG.INCIDENCE_HIGH < 20.0)</code>
-		</td>
-	</tr>
-	<tr>
-		<td>
-			<code>format=json</code>
-		</td>
-	</tr>
-        <tr>
-		<td>
-			<code>hitCount=true</code>
-		</td>
-	</tr>
-	<tr>
-		<td><b>URL:</b></td>
-		<td>
-			GET 
-			<a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search?collection=RCMImageProducts&query=(SENSOR_BEAM_CONFIG.INCIDENCE_LOW%20%3E%3D%2010.0%20AND%20SENSOR_BEAM_CONFIG.INCIDENCE_LOW%20%3C%2020.0)%20OR%20(SENSOR_BEAM_CONFIG.INCIDENCE_HIGH%20%3E%3D%2010.0%20AND%20SENSOR_BEAM_CONFIG.INCIDENCE_HIGH%20%3C%2020.0)&hitCount=true">
-				https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search?collection=RCMImageProducts&query=(SENSOR_BEAM_CONFIG.INCIDENCE_LOW%20%3E%3D%2010.0%20AND%20SENSOR_BEAM_CONFIG.INCIDENCE_LOW%20%3C%2020.0)%20OR%20(SENSOR_BEAM_CONFIG.INCIDENCE_HIGH%20%3E%3D%2010.0%20AND%20SENSOR_BEAM_CONFIG.INCIDENCE_HIGH%20%3C%2020.0)&format=json&hitCount=true
-			</a>
-		</td>
-	</tr>
-        <tr>
-                <td><b>Results:</b></td>
-                <td>
-
-                </td>
-        </tr>
 </table>
