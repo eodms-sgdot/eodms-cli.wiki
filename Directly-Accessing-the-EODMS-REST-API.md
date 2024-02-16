@@ -1375,7 +1375,7 @@ Search for a set of RCM images that intersect an AOI and within a given date ran
 
 ### Example 5 - Hit Count
 
-An example of the hit count for the previous example without the date range (#4):
+Get the total number of images (hit count only) that intersect the AOI in the previous example (but without the date range):
 
 <table>
 	<tr>
