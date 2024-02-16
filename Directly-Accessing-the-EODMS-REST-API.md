@@ -1410,14 +1410,12 @@ An example of the hit count for the previous example without the date range (#4)
 	</tr>
         <tr>
                 <td><b>Results:</b></td>
-                <td><pre><code>
-                {
+                <td><pre><code>{
     "totalResults": 0,
     "hitCount": 3463,
     "moreResults": false,
     "results": []
-}
-                </code></pre></td>
+}</code></pre></td>
         </tr>
 </table>
 
