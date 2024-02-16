@@ -311,7 +311,7 @@ GET https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/search
 | *block*       | "true" if the request should wait for the requested number of results to become available before returning, otherwise "false" (default "true"). |
 | *format*      | One of "json", "atom", "rss", "kml", "xml", or "html", requesting that search results be retrieved in the corresponding format. |
 | *css*         | If the "html" format is chosen, this parameter can be used to specify the stylesheet that will be referenced by the generated HTML, overriding the default one supplied by the REST API. |
-| *hitCount*    | If set to "true", only the hit count for the search query will be returned, no results. |
+| *hitCount*    | If set to "true", only the hit count for the search query will be returned, no results (only works if *format* is set to `json`). |
 
 #### Returns
 
