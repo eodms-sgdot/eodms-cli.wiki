@@ -18,7 +18,7 @@ The **eodms_cli** Python script provides a command-line interface to search, ord
 
 ## Direct RAPI Access
 
-If you would like information on accessing the RAPI directly, visit [Directly Accessing the EODMS REST API](https://github.com/eodms-sgdot/eodms-cli/wiki/Directly-Accessing-the-EODMS-REST-API).
+If you would like information on accessing the RAPI directly, visit [Directly Accessing the EODMS REST API](https://github.com/eodms-sgdot/py-eodms-rapi/wiki/Directly-Accessing-the-EODMS-REST-API).
 
 ## Contact
 
