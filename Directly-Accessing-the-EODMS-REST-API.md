@@ -1,1 +1,1 @@
-This page has been moved to [Directly Accessing the EODMS REST API](https://github.com/eodms-sgdot/py-eodms-rapi/wiki/Directly-Accessing-the-EODMS-REST-API)
+This page has been moved to [py-eodms-rapi repo](https://github.com/eodms-sgdot/py-eodms-rapi/wiki/Directly-Accessing-the-EODMS-REST-API)
