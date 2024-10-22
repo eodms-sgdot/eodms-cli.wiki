@@ -56,6 +56,12 @@ After all the parameters have been entered for the Method, a list will appear wi
 
 Once all Categories have been entered, you'll be asked to enter the path (relative or absolute) for the JSON file to save the SAR Toolbox RAPI Request. If you don't want to save the JSON request, leave it blank and hit `enter`.
 
+You can use the JSON file in a future command-line entry for easier SAR ordering:
+
+```
+python eodms_cli.py -prc order_st -st sar_request.json -pri low -s
+```
+
 ## Step 10 - Enter the Priority Level
 
 Finally, enter the Priority Level for the Order.
