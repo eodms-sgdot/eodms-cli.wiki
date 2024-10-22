@@ -2,10 +2,7 @@
 
 ## Step 1 - Start Script
 
-To start the script, you can do one of the following:
-
-- Run the **eodms_cli.bat** file.
-- Run ```python eodms_cli.py``` in a command-prompt or terminal (or ```python3 eodms_cli.py``` if you have multiple installs of Python).
+Start the script by running ```python eodms_cli.py``` in a command-prompt or terminal (or ```python3 eodms_cli.py``` if you have multiple installs of Python).
 
 ## Step 2 - Enter Username & Password
 
@@ -15,13 +12,13 @@ You will be asked if you wish to store the username and password for a future se
 
 ## Step 3 - Choose Process Option
 
-When prompted ```What would you like to do?```, enter ```5```.
+When prompted ```What would you like to do?```, enter ```3```.
 
 ## Step 4 - Enter Record ID(s)
 
-Enter either a single or set of Record IDs. Separate each ID with by a comma and include the Collection ID with each Record ID separated by a colon.
+Enter either a single or set of Record IDs. Start the list with the Collection Id followed by a colon and then a list of Record Ids separated by a vertical line. For a set of images from another Collection, separate with a comma.
 
-Example: ```RCMImageProducts:7625368,NAPL:3736869```
+Example: ```RCMImageProducts:7625368|25654750,NAPL:3736869|3461015```
 
 ## Step 5 - Enter Output Geospatial File
 

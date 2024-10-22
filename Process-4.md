@@ -2,10 +2,7 @@
 
 ## Step 1 - Start Script
 
-To start the script, you can do one of the following:
-
-- Run the **eodms_cli.bat** file.
-- Run ```python eodms_cli.py``` in a command-prompt or terminal (or ```python3 eodms_cli.py``` if you have multiple installs of Python).
+Start the script by running ```python eodms_cli.py``` in a command-prompt or terminal (or ```python3 eodms_cli.py``` if you have multiple installs of Python).
 
 > **NOTE**: If you would like to use a shapefile, install the **GDAL Python package** before running the script.
 

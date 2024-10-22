@@ -13,6 +13,7 @@ The **eodms_cli** Python script provides a command-line interface to search, ord
 	- [Process 3 - Order and download a single or set of images using Record IDs](Process-3)
 	- [Process 4 - Downloads order items with status AVAILABLE_FOR_DOWNLOAD](Process-4)
 	- [Process 5 - Download existing orders using a CSV file from a previous order/download process](Process-5)
+	- [Process 6 - Order & download a SAR Toolbox request](Process-6)
 - [Script Parameters](Script-Parameters)
 - [Config File](Config-File)
 
