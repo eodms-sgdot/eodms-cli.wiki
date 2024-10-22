@@ -20,7 +20,7 @@
     "destinations": [],
     "vapRequest": {
         "sequence": {
-			"sequence_1": "My Convert to Gamma Nought",
+	    "sequence_1": "My Convert to Gamma Nought",
             "sequence_2": "My Incidence Angle Extraction",
             "sequence_3": "My Lee (G)",
             "sequence_4": "My Mosaic"
@@ -33,7 +33,7 @@
                 "DeliverOutputFile": "on",
                 "SaveOutputFormat": "1"
             },
-			"method-104-1": {
+	    "method-104-1": {
                 "Category": "100",
                 "Method": "104",
                 "LabelName": "My Incidence Angle Extraction",
@@ -69,7 +69,7 @@
         },
         "deliveryLocation": "DOWNLOAD",
         "HHPol": "on",
-		"HVPol": "on",
+	"HVPol": "on",
         "pr_users_username": "kballan_test"
     }
 }
