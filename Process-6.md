@@ -96,6 +96,10 @@ When the script has finished all downloads, you can find a CSV file containing t
 
 If the request fails validation, a 500 error will be returned from the RAPI. The RAPI does not return any information about the validation error.
 
+If you can't determine the cause of the validation failure from the following possible issues/errors, please contact the EODMS Support Team at eodms-sgdot@nrcan-rncan.gc.ca.
+
+### Method Sequence
+
 Some methods cannot be run before or after other methods:
 
 |                          Current Method                         |                             The following methods cannot be run before the current method                              |                            The following methods cannot be run after the current method                           |
@@ -125,7 +129,9 @@ Some methods cannot be run before or after other methods:
 | 701 - Ground deformation                                        | 102, 104, 204, 205, 206, 207, 208, 209, 301, 303, 501, 502, 503, 601, 602, 603, 604, 605, 606, 609, 614, 615, 702      | 102, 104, 204, 205, 206, 207, 208, 209, 301, 303, 501, 502, 503, 601, 602, 603, 604, 605, 606, 609, 614, 615, 701 |
 | 702 - Very large ground deformation                             | 102, 104, 204, 205, 206, 207, 208, 209, 301, 303, 501, 502, 503, 601, 602, 603, 604, 605, 606, 609, 614, 615, 701      | 102, 104, 204, 205, 206, 207, 208, 209, 301, 303, 501, 502, 503, 601, 602, 603, 604, 605, 606, 609, 614, 615, 701 |
 
-Here are some common validation issues:
+### Other Possible Errors
+
+Below is a list of possible errors/issues which could fail validation:
 
 <table>
   <tr>
