@@ -1,6 +1,8 @@
 [Home](.)
 
-## Usage:
+[How It Works](./How-It-Works)
+
+## EODMS CLI Usage:
 
 - [Process 1 - Search, order & download](./Process-1)
 - [Process 2 - Order using EODMS UI results](./Process-2)
@@ -8,3 +10,5 @@
 - [Process 4 - Download AVAILABLE_FOR_DOWNLOAD](./Process-4)
 - [Process 5 - Download from .csv file](./Process-5)
 - [Process 6 - Order SAR Toolbox](./Process-6)
+
+##
