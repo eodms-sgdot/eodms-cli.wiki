@@ -1,8 +1,14 @@
 [Home](.)
 
+## EODMS CLI
+
 [How It Works](./How-It-Works)
 
-## EODMS CLI Usage:
+[Configuration](./Config-File)
+
+[Script Parameters](./Script-Parameters)
+
+### Processes
 
 - [Process 1 - Search, order & download](./Process-1)
 - [Process 2 - Order using EODMS UI results](./Process-2)
