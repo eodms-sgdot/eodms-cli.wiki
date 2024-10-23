@@ -19,5 +19,5 @@
 
 ### SAR Toolbox Ordering
 
-[SAR Toolbox Request Example](./SAR-Toolbox-Request-Example)
-[Method Parameters](./Method-Parameters)
+- [SAR Toolbox Request Example](./SAR-Toolbox-Request-Example)
+- [Method Parameters](./Method-Parameters)
