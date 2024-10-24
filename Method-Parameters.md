@@ -2,6 +2,8 @@
 
 > **_NOTE:_**  All values must be entered as strings.
 
+> **_NOTE:_**  The order of parameters in the method dictionary does not matter.
+
 ## All Methods
 
 All methods must have the following parameters:
@@ -27,6 +29,18 @@ No additional parameters for this method.
 
 ### Method 104 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999090" target="_blank">Incidence Angle Extraction</a>
 
+```json
+"method-104-1": {
+    "Category": "100",
+    "Method": "104",
+    "LabelName": "My Incidence Angle Extraction",
+    "DeliverOutputFile": "on",
+    "SaveOutputFormat": "1",
+    "Product-102": "on",
+    "Product-103": "on"
+}
+```
+
 **Output Layer Options**:
 
 | Parameter     | Required | Description                                                                  | Value      |
@@ -38,6 +52,19 @@ No additional parameters for this method.
 
 ### Method 204 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999086" target="_blank">Touzi-Lopes MMSE Filter</a>
 
+```json
+"method-204-1": {
+    "Category": "200",
+    "Method": "204",
+    "LabelName": "My Touzi-Lopes MMSE Filter",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "Curve_detection_threshold": "0.5",
+    "Edge_detection_threshold": "0.5",
+    "Gradient_threshold": "0.1"
+}
+```
+
 | Parameter                   | Required | Description                                                                                                                                                        | Value                                                                                    |
 |-----------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
 | `FilterSizeX`               | Yes      | Number of pixels of the moving window.                                                                                                                             | An integer value that must be odd and between 1 to 21.                                   |
@@ -48,12 +75,33 @@ No additional parameters for this method.
 
 ### Method 205 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999087" target="_blank">Median (G)</a>
 
+```json
+"method-205-1": {
+    "Category": "200",
+    "Method": "205",
+    "LabelName": "My Median (G)",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5"
+}
+```
+
 | Parameter     | Required | Description                            | Value                                                  |
 |---------------|----------|----------------------------------------|--------------------------------------------------------|
 | `FilterSizeX` | Yes      | Number of pixels of the moving window. | An integer value that must be odd and between 1 to 21. |
 | `FilterSizeY` | Yes      | Number of lines of the moving window.  | An integer value that must be odd and between 1 to 21. |
 
 ### Method 206 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999083" target="_blank">Enhanced Lee (G)</a>
+
+```json
+"method-206-1": {
+    "Category": "200",
+    "Method": "206",
+    "LabelName": "My Enhanced Lee (G)",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "Dampening_coefficient": "0.5"
+}
+```
 
 | Parameter               | Required | Description                                                                                                                                                  | Value                                                  |
 |-------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
@@ -63,6 +111,17 @@ No additional parameters for this method.
 
 ### Method 207 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999082" target="_blank">Average Filter (G)</a>
 
+```json
+"method-207-1": {
+    "Category": "200",
+    "Method": "207",
+    "LabelName": "My Average Filter (G)",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "WeightingType": "1"
+}
+```
+
 | Parameter       | Required | Description                                                                                              | Value                                                  |
 |-----------------|----------|----------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
 | `FilterSizeX`   | Yes      | Number of pixels of the moving window.                                                                   | An integer value that must be odd and between 1 to 21. |
@@ -71,12 +130,32 @@ No additional parameters for this method.
 
 ### Method 208 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999084" target="_blank">Gamma MAP (G)</a>
 
+```json
+"method-208-1": {
+    "Category": "200",
+    "Method": "208",
+    "LabelName": "My Gamma MAP (G)",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5"
+}
+```
+
 | Parameter     | Required | Description                            | Value                                                  |
 |---------------|----------|----------------------------------------|--------------------------------------------------------|
 | `FilterSizeX` | Yes      | Number of pixels of the moving window. | An integer value that must be odd and between 1 to 21. |
 | `FilterSizeY` | Yes      | Number of lines of the moving window.  | An integer value that must be odd and between 1 to 21. |
 
 ### Method 209 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999085" target="_blank">Lee (G)</a>
+
+```json
+"method-209-1": {
+    "Category": "200",
+    "Method": "209",
+    "LabelName": "My Lee (G)",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5"
+}
+```
 
 | Parameter     | Required | Description                            | Value                                                  |
 |---------------|----------|----------------------------------------|--------------------------------------------------------|
@@ -87,15 +166,31 @@ No additional parameters for this method.
 
 ### Method 301 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999078" target="_blank">Rational Function</a>
 
-| Parameter                | Required | Description                                                                | Value                                                                                             |
-|--------------------------|----------|----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| `ImgResampling`          | Yes      | Specify the resampling method to be applied to the image.                  | The following integers are valid:<br>`1` - Nearest Neighbour<br>`2` - Bi-cubic<br>`3` - Bi-linear |
-| `OutputPixSpacingMeters` | Yes      | Specify a value for the output pixel spacing in meters.                    | Any integer value. |
-| `OutputPixSpacingDeg`    | Yes      | Specify a value for the output pixel spacing in decimal degrees.           | Any float value.   |
+```json
+"method-301-1": {
+    "Category": "300",
+    "Method": "301",
+    "LabelName": "My Rational Function",
+    "ImgResampling": "2",
+    "OutputPixSpacingMeters": "5",
+    "OutputPixSpacingDeg": "0.000064",
+    "TargetAlignedPixel": "on",
+    "DemSource": "1",
+    "Projection": "1",
+    "ProcessAllOutputLayers": "on",
+    "Product-302": "on"
+}
+```
+
+| Parameter                | Required | Description                                                                                                                                                     | Value                                                                                             |
+|--------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| `ImgResampling`          | Yes      | Specify the resampling method to be applied to the image.                                                                                                       | The following integers are valid:<br>`1` - Nearest Neighbour<br>`2` - Bi-cubic<br>`3` - Bi-linear |
+| `OutputPixSpacingMeters` | Yes      | Specify a value for the output pixel spacing in meters.                                                                                                         | Any integer value. |
+| `OutputPixSpacingDeg`    | Yes      | Specify a value for the output pixel spacing in decimal degrees.                                                                                                | Any float value.   |
 | `TargetAlignedPixel`     | No       | Align the coordinates of the extent of the output file to the values of the output pixel spacing,<br> such that the aligned extent includes the minimum extent. | `on`/`off` |
-| `DemSource`              | Yes      | Selects the preferred DEM to process the image.                            | The following integers are valid:<br>`1` - CDEM<br>`2` - CDSM (CDEM+SRTM)<br>`3` - SRTM 30m (Canada)<br>`4` - SRTM 90m (World)<br>`6` - ASTER 30m (World)<br>`7` - SRTM 30m (World) | 
-| `Projection`             | Yes      | Specifies the desired output projection.                                   | The following integers are valid:<br>`1` - UTM (auto) / NAD83  (CSRS)<br>`2` - UTM (auto) / WGS84<br>`4` - UTM / NAD83 (CSRS)<br>`5` - UTM / WGS84<br>`9` - Canada Atlas Lambert / NAD83 (EPSG:3978)<br>`11` - Canada Albers Equal Area / NAD83 (EPSG:102001)<br>`16` - Canada Crop Inventory Albers Equal Area / WGS84<br>`17` - NSIDC Sea Ice Polar Stereographic North / WGS84<br>`18` - NSIDC EASE-Grid 2.0 North / WGS84                 | TRUE    | 16            |
-| `ProcessAllOutputLayers` | No       | When this option is selected, all output layers from previously applied methods will be ortho-rectified. | `on`/`off` |
+| `DemSource`              | Yes      | Selects the preferred DEM to process the image.                                                                                                                 | The following integers are valid:<br>`1` - CDEM<br>`2` - CDSM (CDEM+SRTM)<br>`3` - SRTM 30m (Canada)<br>`4` - SRTM 90m (World)<br>`6` - ASTER 30m (World)<br>`7` - SRTM 30m (World) | 
+| `Projection`             | Yes      | Specifies the desired output projection.                                                                                                                        | The following integers are valid:<br>`1` - UTM (auto) / NAD83  (CSRS)<br>`2` - UTM (auto) / WGS84<br>`4` - UTM / NAD83 (CSRS)<br>`5` - UTM / WGS84<br>`9` - Canada Atlas Lambert / NAD83 (EPSG:3978)<br>`11` - Canada Albers Equal Area / NAD83 (EPSG:102001)<br>`16` - Canada Crop Inventory Albers Equal Area / WGS84<br>`17` - NSIDC Sea Ice Polar Stereographic North / WGS84<br>`18` - NSIDC EASE-Grid 2.0 North / WGS84                 | TRUE    | 16            |
+| `ProcessAllOutputLayers` | No       | When this option is selected, all output layers from previously applied methods will be ortho-rectified.                                                        | `on`/`off` |
 
 **Output Layer Options:**
 
@@ -104,6 +199,22 @@ No additional parameters for this method.
 | `Product-302` | No       | Determines to include optional output layers as a digital elevation model. | `on`/`off` |
 
 ### Method 303 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999079" target="_blank">Mosaic</a>
+
+```json
+"method-303-1": {
+    "Category": "300",
+    "Method": "303",
+    "LabelName": "My Mosaic",
+    "OrthoMethod": "1",
+    "ImgResampling": "2",
+    "OutputPixSpacingMeters": "5",
+    "OutputPixSpacingDeg": "0.000064",
+    "TargetAlignedPixel": "on",
+    "DemSource": "1",
+    "Projection": "1",
+    "Product-308": "on"
+}
+```
 
 | Parameter                | Required | Description                                                                        | Value                                                                                             |
 |--------------------------|----------|------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
@@ -139,6 +250,22 @@ No additional parameters for this method.
 
 ### Method 601 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999096" target="_blank">Pauli Decomposition</a>
 
+```json
+"method-601-1": {
+    "Category": "600",
+    "Method": "601",
+    "LabelName": "My Pauli Decomposition",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "Product-695": "on",
+    "Product-696": "on",
+    "Product-697": "on",
+    "Product-633": "on",
+    "Product-634": "on",
+    "Product-635": "on"
+}
+```
+
 | Parameter     | Required | Description                                                                        | Value                                                          |
 |---------------|----------|------------------------------------------------------------------------------------|----------------------------------------------------------------|
 | `FilterSizeX` | Yes      | Enter the desired filter size in pixels (X).                                       | Integer values entered must be odd and may range from 1 to 17. |
@@ -157,6 +284,19 @@ No additional parameters for this method.
 
 ### Method 602 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999093" target="_blank">Freeman-Durden Decomposition</a>
 
+```json
+"method-602-1": {
+    "Category": "600",
+    "Method": "602",
+    "LabelName": "My Freeman-Durden Decomposition",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "Product-625": "on",
+    "Product-624": "on",
+    "Product-626": "on"
+}
+```
+
 | Parameter     | Required | Description                                              | Value                                                          |
 |---------------|----------|----------------------------------------------------------|----------------------------------------------------------------|
 | `FilterSizeX` | Yes      | Enter the desired filter size in pixels (X).             | Integer values entered must be odd and may range from 1 to 17. |
@@ -171,6 +311,32 @@ No additional parameters for this method.
 | `Product-626` | No       | Surface (or single, or odd) bounce scatterer components. | `on`/`off` |
 
 ### Method 603 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999097" target="_blank">Touzi Decomposition</a>
+
+```json
+"method-603-1": {
+    "Category": "600",
+    "Method": "603",
+    "LabelName": "My Touzi Decomposition",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "AngleUnit": "1",
+    "Product-601": "on",
+    "Product-602": "on",
+    "Product-603": "on",
+    "Product-604": "on",
+    "Product-605": "on",
+    "Product-606": "on",
+    "Product-607": "on",
+    "Product-608": "on",
+    "Product-609": "on",
+    "Product-610": "on",
+    "Product-611": "on",
+    "Product-612": "on",
+    "Product-613": "on",
+    "Product-614": "on",
+    "Product-615": "on"
+}
+```
 
 | Parameter     | Required | Description                                                              | Value                                                             |
 |---------------|----------|--------------------------------------------------------------------------|-------------------------------------------------------------------|
@@ -200,6 +366,31 @@ No additional parameters for this method.
 
 ### Method 604 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999098" target="_blank">Polarimetric Discriminators</a>
 
+```json
+"method-604-1": {
+    "Category": "600",
+    "Method": "604",
+    "LabelName": "My Polarimetric Discriminators",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "Product-653": "on",
+    "Product-654": "on",
+    "Product-655": "on",
+    "Product-656": "on",
+    "Product-657": "on",
+    "Product-616": "on",
+    "Product-617": "on",
+    "Product-618": "on",
+    "Product-619": "on",
+    "Product-659": "on",
+    "Product-652": "on",
+    "Product-661": "on",
+    "Product-658": "on",
+    "Product-662": "on",
+    "Product-663": "on"
+}
+```
+
 | Parameter     | Required | Description                                        | Value                                                          |
 |---------------|----------|----------------------------------------------------|----------------------------------------------------------------|
 | `FilterSizeX` | Yes      | Enter the desired filter size in pixels (X).       | Integer values entered must be odd and may range from 1 to 17. |
@@ -227,6 +418,19 @@ No additional parameters for this method.
 
 ### Method 605 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999094" target="_blank">m-chi Decomposition</a>
 
+```json
+"method-605-1": {
+    "Category": "600",
+    "Method": "605",
+    "LabelName": "My m-chi Decomposition",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "Product-627": "on",
+    "Product-628": "on",
+    "Product-629": "on"
+}
+```
+
 | Parameter     | Required | Description                                                       | Value                                                          |
 |---------------|----------|-------------------------------------------------------------------|----------------------------------------------------------------|
 | `FilterSizeX` | Yes      | Enter the desired filter size in pixels (X).                      | Integer values entered must be odd and may range from 1 to 17. |
@@ -241,6 +445,19 @@ No additional parameters for this method.
 | `Product-629` | No       | Surface (or single, or odd) bounce scatterer components (M-Chi 3) | `on`/`off` |
 
 ### Method 606 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999095" target="_blank">m-delta Decomposition</a>
+
+```json
+"method-606-1": {
+    "Category": "600",
+    "Method": "606",
+    "LabelName": "My m-delta Decomposition",
+    "FilterSizeX": "5",
+    "FilterSizeY": "5",
+    "Product-630": "on",
+    "Product-631": "on",
+    "Product-632": "on"
+}
+```
 
 | Parameter     | Required | Description                                                         | Value                                                          |
 |---------------|----------|---------------------------------------------------------------------|----------------------------------------------------------------|
@@ -257,6 +474,18 @@ No additional parameters for this method.
 
 ### Method 609 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999100" target="_blank">Compact Polarization to Circular Polarization to (RR, RL)</a>
 
+```json
+"method-609-1": {
+    "Category": "600",
+    "Method": "609",
+    "LabelName": "My Compact Polarization to Circular Polarization to (RR, RL)",
+    "Product-687": "on",
+    "Product-688": "on",
+    "Product-641": "on",
+    "Product-642": "on"
+}
+```
+
 **Output Layer Options:**
 
 | Parameter     | Required | Description                                            | Value      |
@@ -268,6 +497,18 @@ No additional parameters for this method.
 
 ### Method 614 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999101" target="_blank">Quad-Pol. to Compact-Pol. (RH, RV)</a>
 
+```json
+"method-614-1": {
+    "Category": "600",
+    "Method": "614",
+    "LabelName": "My Quad-Pol. to Compact-Pol. (RH, RV)",
+    "Product-693": "on",
+    "Product-694": "on",
+    "Product-643": "on",
+    "Product-644": "on"
+}
+```
+
 **Output Layer Options:**
 
 | Parameter     | Required | Description                                           | Value      |
@@ -278,6 +519,22 @@ No additional parameters for this method.
 | `Product-644` | No       | RV Compact Polarization component (Complex Intensity) | `on`/`off` |
 
 ### Method 615 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999101" target="_blank">Quad-Pol to Full Circular (RR, RL, LR, LL)</a>
+
+```json
+"method-615-1": {
+    "Category": "600",
+    "Method": "615",
+    "LabelName": "My Quad-Pol to Full Circular (RR, RL, LR, LL)",
+    "Product-689": "on",
+    "Product-690": "on",
+    "Product-691": "on",
+    "Product-692": "on",
+    "Product-645": "on",
+    "Product-646": "on",
+    "Product-647": "on",
+    "Product-648": "on"
+}
+```
 
 **Output Layer Options:**
 
@@ -295,6 +552,28 @@ No additional parameters for this method.
 ## Category 700 - Interferometry
 
 ### Method 701 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999105" target="_blank">Ground Deformation</a>
+
+```json
+"method-701-1": {
+    "Category": "700",
+    "Method": "701",
+    "LabelName": "My Ground Deformation",
+    "SpatialAvg": "3",
+    "prodEnh": "2",
+    "DemSource": "1",
+    "ProcessExtent": "on",
+    "ProcessExtentGeometry": "SRID=32663;MULTIPOLYGON(((-122.94525318437299 52.0305410666481,-122.94525318437299 51.868872792529494,-122.64656238847455 51.868872792529494,-122.64656238847455 52.0305410666481,-122.94525318437299 52.0305410666481)))",
+    "Product-701": "on",
+    "Product-702": "on",
+    "Product-703": "on",
+    "Product-704": "on",
+    "Product-705": "on",
+    "Product-706": "on",
+    "Product-715": "on",
+    "Product-707": "on",
+    "Product-708": "on"
+}
+```
 
 | Parameter               | Required                       | Description                                    | Value                                                                             |
 |-------------------------|--------------------------------|------------------------------------------------|-----------------------------------------------------------------------------------|
@@ -319,6 +598,25 @@ No additional parameters for this method.
 | `Product-708` | No       | Range displacements time series and rates | `on`/`off` |
 
 ### Method 702 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999106" target="_blank">Very Large Ground Deformation</a>
+
+```json
+"method-702-1": {
+    "Category": "700",
+    "Method": "702",
+    "LabelName": "My Very Large Ground Deformation",
+    "SpatialAvg": "3",
+    "prodEnh": "2",
+    "DemSource": "1",
+    "ProcessExtent": "on",
+    "ProcessExtentGeometry": "SRID=32663;MULTIPOLYGON(((-122.94525318437299 52.0305410666481,-122.94525318437299 51.868872792529494,-122.64656238847455 51.868872792529494,-122.64656238847455 52.0305410666481,-122.94525318437299 52.0305410666481)))",
+    "Product-709": "on",
+    "Product-710": "on",
+    "Product-711": "on",
+    "Product-712": "on",
+    "Product-713": "on",
+    "Product-714": "on"
+}
+```
 
 | Parameter               | Required                       | Description                                                    | Value                                                                             |
 |-------------------------|--------------------------------|----------------------------------------------------------------|-----------------------------------------------------------------------------------|

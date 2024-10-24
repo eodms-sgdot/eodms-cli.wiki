@@ -19,6 +19,8 @@ The eodms_cli.py was designed using **Python 3.7** however it has been tested su
 | python-dateutil | Used to parse dates.                                      | https://pypi.org/project/python-dateutil/ |
 | tqdm            | Used to access the RAPI and download files.               | https://pypi.org/project/tqdm/            |
 | numpy           | Used to close polygons.                                   | https://pypi.org/project/numpy/           |
+| colorama        | Used to colourize the output text to terminal.            | https://pypi.org/project/colorama/        |
+| packaging       | Used to determine proper versions.                        | https://pypi.org/project/packaging/       |
 | GDAL            | (Optional) Only required when using AOI shapefiles.       | https://pypi.org/project/GDAL/            |
 
 ## Processes
@@ -39,7 +41,7 @@ The script has 5 processes for ordering and downloading images:
 
 5. [Download existing orders using a CSV file from a previous order/download process](Process-5)
 
-
+6. [Order and download a SAR Toolbox request](Process-6)
 
 ## Input File/AOI
 
