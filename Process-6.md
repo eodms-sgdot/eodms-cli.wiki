@@ -62,6 +62,8 @@ You can use the JSON file in a future command-line entry for easier SAR ordering
 python eodms_cli.py -prc order_st -st sar_request.json -pri low -s
 ```
 
+You can create your own JSON request file from scratch. For more information, visit [SAR Toolbox Request Example](./SAR-Toolbox-Request-Example) and [Method Parameters](./Method-Parameters).
+
 ## Step 10 - Enter the Priority Level
 
 Finally, enter the Priority Level for the Order.

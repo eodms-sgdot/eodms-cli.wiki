@@ -160,7 +160,7 @@ Each method must have the following parameters:
 
 #### Other Method Parameters
 
-The other method parameters (required or optional) are unique to each Method. For a list of Method parameters, see 
+The other method parameters (required or optional) are unique to each Method. For a list of specific Method parameters, see [Method Parameters](./Method-Parameters).
 
 ### Sequences
 
