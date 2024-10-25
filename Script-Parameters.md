@@ -199,7 +199,7 @@ The input file with either an relative or absolute path.
 
 | Process | Input Description                                                                                                                                | Examples                                                                      |
 |---------|--------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| 1       | Input can be:<br>- An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).<br>- A WKT feature string. | `-i /opt/eodms-cli/aoi.geojson`<br>`-i "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))"` |
+| 1       | Input can be:<br>- An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).<br>- A WKT feature string. | `-i /opt/eodms-cli/aoi.geojson`<br>`-i "POLYGON ((-76.35 44.96, -75.25 44.96, -75.25 45.84, -76.35 45.84, -76.35 44.96))"` |
 | 2       | A CSV file from the EODMS UI.                                                                                                                    | `-i /opt/eodms-cli/eodms_ui_res.csv`                                          |
 | 3       | A single or set of Record IDs. Include the Collection ID at the start of IDs separated by a pipe. Separate collection's Ids with a comma.        | `-i "RCMImageProducts:7625368\|25654750,NAPL:3736869"`                        |
 | 4       | N/A
