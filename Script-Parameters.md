@@ -185,8 +185,9 @@ The process which the script will run. The options are:
 | ```full```               | Process 1 - Search, order & download images using an AOI.                                                                          |
 | ```order_csv```          | Process 2 - Order & download images using EODMS UI search results (CSV file).                                                      |
 | ```record_id```          | Process 3 - Orders and downloads a specified image or a list of specified images using the Record Ids.                             |
-| ```download_available``` | Process 4 - Downloads order items with status AVAILABLE_FOR_DOWNLOAD.                             |
+| ```download_available``` | Process 4 - Downloads order items with status AVAILABLE_FOR_DOWNLOAD.                                                              |
 | ```download_results```   | Process 5 - Download existing orders using a CSV file from a previous order/download process (files found under "results" folder). |
+| ```order_st```           | Process 6 - Order and download SAR Toolbox image.                                                                                  |
 
 ### Syntax example 
 
@@ -201,10 +202,15 @@ Depending on the process, the input file can be:
 - Processes 1: An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).
 - Process 2: A CSV file from the EODMS UI.
 - Process 5: A CSV results file from a previous session of this script.
+- Process 6: A set of Record Ids or Order Keys starting with the Collection Id.
 
-### Syntax example
+### Syntax examples
 
 ```-i /root/eodms-cli/aoi.geojson```
+
+For Process 6:
+
+```-i "RCMImageProducts:8538795|8526252``` or ```-i "RCMImageProducts:RCM2_OK1373330_PK1530425_1_16M12_20210326_111202_HH_HV_GRD|RCM2_OK1373330_PK1524695_1_16M17_20210321_225956_HH_HV_GRD"```
 
 ## Collections
 
@@ -448,6 +454,12 @@ The path where the images will be downloaded. This will override the downloads p
 
 ```-dn /root/downloads```
 
+## SAR Toolbox Request JSON File
+
+For Process 6, the path where the JSON request output will be saved.
+
+```-st /root/my_request.json```
+
 ## Silent
 
 Sets process to silent which suppresses all questions. 
@@ -529,6 +541,8 @@ Options:
   -dn, --downloads TEXT      The path where the images will be downloaded.
                              Overrides the downloads parameter in the
                              configuration file.
+  -st, --st_request TEXT     The path of a file containing the JSON request
+                             for a SAR Toolbox order.
   -s, --silent               Sets process to silent which suppresses all
                              questions.
   -v, --version              Prints the version of the script.
