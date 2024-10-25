@@ -24,7 +24,7 @@ However, you can also create your own JSON request and submit it using the `-st`
     "destinations": [],
     "vapRequest": {
         "sequence": {
-	        "sequence_1": "My Convert to Gamma Nought",
+            "sequence_1": "My Convert to Gamma Nought",
             "sequence_2": "My Incidence Angle Extraction",
             "sequence_3": "My Lee (G)",
             "sequence_4": "My Mosaic"
@@ -37,7 +37,7 @@ However, you can also create your own JSON request and submit it using the `-st`
                 "DeliverOutputFile": "on",
                 "SaveOutputFormat": "1"
             },
-	        "method-104-1": {
+            "method-104-1": {
                 "Category": "100",
                 "Method": "104",
                 "LabelName": "My Incidence Angle Extraction",
@@ -73,7 +73,7 @@ However, you can also create your own JSON request and submit it using the `-st`
         },
         "deliveryLocation": "DOWNLOAD",
         "HHPol": "on",
-	    "HVPol": "on",
+        "HVPol": "on",
         "pr_users_username": "my_username"
     }
 }

@@ -8,10 +8,10 @@
 
 All methods must have the following parameters:
 
-| Parameter   | Description                                                             |
-|-------------|-------------------------------------------------------------------------|
-| `Category`  | The parent Category Id for the method.                                  |
-| `Method`    | The Method Id.                                                          |
+| Parameter   | Description                                                          |
+|-------------|----------------------------------------------------------------------|
+| `Category`  | The parent Category Id for the method.                               |
+| `Method`    | The Method Id.                                                       |
 | `LabelName` | The label name for the Method (can be any value but must be unique). |
 
 Every method (except 701 and 702) has the following parameters:
@@ -65,13 +65,13 @@ No additional parameters for this method.
 }
 ```
 
-| Parameter                   | Required | Description                                                                                                                                                        | Value                                                                                    |
-|-----------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
-| `FilterSizeX`               | Yes      | Number of pixels of the moving window.                                                                                                                             | An integer value that must be odd and between 1 to 21.                                   |
-| `FilterSizeY`               | Yes      | Number of lines of the moving window.                                                                                                                              | An integer value that must be odd and between 1 to 21.                                   |
-| `Curve_detection_threshold` | Yes      | Defines if a given pixel is part of a curved feature. A higher value reduces image smoothing but enhances the preservation of linear and curved features.          | A float value between 0 and 10 must be entered; 0.5 will be adequate in for most images. |
-| `Edge_detection_threshold`  | Yes      | Defines if a given pixel is part of an edge feature. A higher value reduces image smoothing but enhances the preservation of edge features.                        | A float value between 0 and 10 must be entered; 0.5 will be adequate in for most images. |
-| `Gradient_threshold`        | Yes      | Defines the variation permitted for successive windows for defining the maximum isotropic area. If a low value is entered, the size of isotropic areas is reduced. | A float value between 0 and 10 must be entered; 0.1 will be adequate for most images.    |
+| Parameter                   | Required | Description                                                                                                                                                        | Value                                                                                       |
+|-----------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| `FilterSizeX`               | Yes      | Number of pixels of the moving window.                                                                                                                             | An integer value that must be odd and between 1 to 21.                                      |
+| `FilterSizeY`               | Yes      | Number of lines of the moving window.                                                                                                                              | An integer value that must be odd and between 1 to 21.                                      |
+| `Curve_detection_threshold` | Yes      | Defines if a given pixel is part of a curved feature. A higher value reduces image smoothing but enhances the preservation of linear and curved features.          | A float value between 0.0 and 1.0 must be entered; 0.5 will be adequate in for most images. |
+| `Edge_detection_threshold`  | Yes      | Defines if a given pixel is part of an edge feature. A higher value reduces image smoothing but enhances the preservation of edge features.                        | A float value between 0.0 and 1.0 must be entered; 0.5 will be adequate in for most images. |
+| `Gradient_threshold`        | Yes      | Defines the variation permitted for successive windows for defining the maximum isotropic area. If a low value is entered, the size of isotropic areas is reduced. | A float value between 0.0 and 1.0 must be entered; 0.1 will be adequate for most images.    |
 
 ### Method 205 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999087" target="_blank">Median (G)</a>
 
@@ -107,7 +107,7 @@ No additional parameters for this method.
 |-------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
 | `FilterSizeX`           | Yes      | Number of pixels of the moving window.                                                                                                                       | An integer value that must be odd and between 1 to 21. |
 | `FilterSizeY`           | Yes      | Number of lines of the moving window.                                                                                                                        | An integer value that must be odd and between 1 to 21. |
-| `Dampening_coefficient` | Yes      | Defines the degree of the exponential damping. A higher value increases the degree of damping and so reduces image smoothing but enhances edge preservation. | A float value between 0 and 1 can be entered.          |
+| `Dampening_coefficient` | Yes      | Defines the degree of the exponential damping. A higher value increases the degree of damping and so reduces image smoothing but enhances edge preservation. | A float value between 0.0 and 1.0 can be entered.      |
 
 ### Method 207 - <a href="https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/Help/user_docs/sar_toolbox_definitions/EODMS_ST_Method_Definition_v3.4_utf8.htm#_Toc69999082" target="_blank">Average Filter (G)</a>
 
@@ -185,8 +185,8 @@ No additional parameters for this method.
 | Parameter                | Required | Description                                                                                                                                                     | Value                                                                                             |
 |--------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | `ImgResampling`          | Yes      | Specify the resampling method to be applied to the image.                                                                                                       | The following integers are valid:<br>`1` - Nearest Neighbour<br>`2` - Bi-cubic<br>`3` - Bi-linear |
-| `OutputPixSpacingMeters` | Yes      | Specify a value for the output pixel spacing in meters.                                                                                                         | Any integer value. |
-| `OutputPixSpacingDeg`    | Yes      | Specify a value for the output pixel spacing in decimal degrees.                                                                                                | Any float value.   |
+| `OutputPixSpacingMeters` | Yes      | Specify a value for the output pixel spacing in meters.                                                                                                         | Any float value between 0.0 and 1000.0. |
+| `OutputPixSpacingDeg`    | Yes      | Specify a value for the output pixel spacing in decimal degrees.                                                                                                | Any float value between 0.0 and 0.5.    |
 | `TargetAlignedPixel`     | No       | Align the coordinates of the extent of the output file to the values of the output pixel spacing,<br> such that the aligned extent includes the minimum extent. | `on`/`off` |
 | `DemSource`              | Yes      | Selects the preferred DEM to process the image.                                                                                                                 | The following integers are valid:<br>`1` - CDEM<br>`2` - CDSM (CDEM+SRTM)<br>`3` - SRTM 30m (Canada)<br>`4` - SRTM 90m (World)<br>`6` - ASTER 30m (World)<br>`7` - SRTM 30m (World) | 
 | `Projection`             | Yes      | Specifies the desired output projection.                                                                                                                        | The following integers are valid:<br>`1` - UTM (auto) / NAD83  (CSRS)<br>`2` - UTM (auto) / WGS84<br>`4` - UTM / NAD83 (CSRS)<br>`5` - UTM / WGS84<br>`9` - Canada Atlas Lambert / NAD83 (EPSG:3978)<br>`11` - Canada Albers Equal Area / NAD83 (EPSG:102001)<br>`16` - Canada Crop Inventory Albers Equal Area / WGS84<br>`17` - NSIDC Sea Ice Polar Stereographic North / WGS84<br>`18` - NSIDC EASE-Grid 2.0 North / WGS84                 | TRUE    | 16            |
@@ -220,11 +220,11 @@ No additional parameters for this method.
 |--------------------------|----------|------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | `OrthoMethod`            | Yes      | The rational function is currently the only available option.                      | The following integer is valid:<br>`1` - Rational Function                                        |
 | `ImgResampling`          | Yes      | Specify the resampling method to be applied to the image.                          | The following integers are valid:<br>`1` - Nearest Neighbour<br>`2` - Bi-cubic<br>`3` - Bi-linear |
-| `OutputPixSpacingMeters` | Yes      | Specify a value for the output pixel spacing in meters.                            | Any integer value. |
-| `OutputPixSpacingDeg`    | Yes      | Specify a value for the output pixel spacing in decimal degrees.                   | Any float value.   |
+| `OutputPixSpacingMeters` | Yes      | Specify a value for the output pixel spacing in meters.                            | Any float value between 0.0 and 1000.0. |
+| `OutputPixSpacingDeg`    | Yes      | Specify a value for the output pixel spacing in decimal degrees.                   | Any float value between 0.0 and 0.5.    |
 | `TargetAlignedPixel`     | No       | Align the coordinates of the extent of the output file to the values of the output pixel spacing,<br> such that the aligned extent includes the minimum extent. | `on`/`off` |
 | `DemSource`              | Yes      | Selects the preferred DEM to process the image.                                    | The following integers are valid:<br>`1` - CDEM<br>`2` - CDSM (CDEM+SRTM)<br>`3` - SRTM 30m (Canada)<br>`4` - SRTM 90m (World)<br>`6` - ASTER 30m (World)<br>`7` - SRTM 30m (World) | 
-| `Projection`             | Yes      | Specifies the desired output projection.                                           | The following integers are valid:<br>`1` - UTM (auto) / NAD83  (CSRS)<br>`2` - UTM (auto) / WGS84<br>`4` - UTM / NAD83 (CSRS)<br>`5` - UTM / WGS84<br>`9` - Canada Atlas Lambert / NAD83 (EPSG:3978)<br>`11` - Canada Albers Equal Area / NAD83 (EPSG:102001)<br>`16` - Canada Crop Inventory Albers Equal Area / WGS84<br>`17` - NSIDC Sea Ice Polar Stereographic North / WGS84<br>`18` - NSIDC EASE-Grid 2.0 North / WGS84                 | TRUE    | 16            |
+| `Projection`             | Yes      | Specifies the desired output projection.                                           | The following integers are valid:<br>`1` - UTM (auto) / NAD83 (CSRS)<br>`2` - UTM (auto) / WGS84<br>`4` - UTM / NAD83 (CSRS)<br>`5` - UTM / WGS84<br>`9` - Canada Atlas Lambert / NAD83 (EPSG:3978)<br>`11` - Canada Albers Equal Area / NAD83 (EPSG:102001)<br>`16` - Canada Crop Inventory Albers Equal Area / WGS84<br>`17` - NSIDC Sea Ice Polar Stereographic North / WGS84<br>`18` - NSIDC EASE-Grid 2.0 North / WGS84                 | TRUE    | 16            |
 
 **Output Layer Options:**
 
