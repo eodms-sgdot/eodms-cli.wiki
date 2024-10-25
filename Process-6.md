@@ -98,7 +98,9 @@ When the script has finished all downloads, you can find a CSV file containing t
 
 If the request fails validation, a 500 error will be returned from the RAPI. The RAPI does not return any information about the validation error.
 
-If you can't determine the cause of the validation failure from the following possible issues/errors, please contact the EODMS Support Team at eodms-sgdot@nrcan-rncan.gc.ca.
+Below is a list of possible causes of the validation failure. Also, see the [SAR Toolbox Request](./SAR-Toolbox-Request) and [Method Parameters](./Method-Parameters) for more information regarding the JSON request parameters.
+
+If you still can't determine the cause of the validation failure, please contact the EODMS Support Team at eodms-sgdot@nrcan-rncan.gc.ca.
 
 ### Method Sequence
 
