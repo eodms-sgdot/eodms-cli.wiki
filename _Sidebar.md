@@ -19,5 +19,5 @@
 
 ### SAR Toolbox JSON Request
 
-- [SAR Toolbox Request Example](./SAR-Toolbox-Request-Example)
+- [SAR Toolbox Request](./SAR-Toolbox-Request)
 - [Method Parameters](./Method-Parameters)
