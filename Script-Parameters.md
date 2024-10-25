@@ -197,20 +197,14 @@ The process which the script will run. The options are:
 
 The input file with either an relative or absolute path.
 
-Depending on the process, the input file can be:
-	
-- Processes 1: An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).
-- Process 2: A CSV file from the EODMS UI.
-- Process 5: A CSV results file from a previous session of this script.
-- Process 6: A set of Record Ids or Order Keys starting with the Collection Id.
-
-### Syntax examples
-
-```-i /root/eodms-cli/aoi.geojson```
-
-For Process 6:
-
-```-i "RCMImageProducts:8538795|8526252``` or ```-i "RCMImageProducts:RCM2_OK1373330_PK1530425_1_16M12_20210326_111202_HH_HV_GRD|RCM2_OK1373330_PK1524695_1_16M17_20210321_225956_HH_HV_GRD"```
+| Process | Input Description                                                                                                                                | Examples                                                                      |
+|---------|--------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| 1       | Input can be:<br>- An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).<br>- A WKT feature string. | `-i /opt/eodms-cli/aoi.geojson`<br>`-i "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))"` |
+| 2       | A CSV file from the EODMS UI.                                                                                                                    | `-i /opt/eodms-cli/eodms_ui_res.csv`                                          |
+| 3       | A single or set of Record IDs. Include the Collection ID at the start of IDs separated by a pipe. Separate collection's Ids with a comma.        | `-i "RCMImageProducts:7625368\|25654750,NAPL:3736869"`                        |
+| 4       | N/A
+| 5       | A CSV results file from a previous session of this script.                                                                                       | `-i /opt/eodms-cli/results/20241001_134424_Results.csv`                       |
+| 6       | A set of Record Ids or Order Keys starting with the Collection Id.                                                                               | `-i "RCMImageProducts:8538795\|8526252`<br>`-i "RCMImageProducts:RCM2_OK1373330_PK1530425_1_16M12_20210326_111202_HH_HV_GRD\|RCM2_OK1373330_PK1524695_1_16M17_20210321_225956_HH_HV_GRD"` |
 
 ## Collections
 
@@ -452,13 +446,13 @@ Determines whether ordering and downloading should occur or not.
 
 The path where the images will be downloaded. This will override the downloads parameter in the configuration file.
 
-```-dn /root/downloads```
+```-dn /opt/downloads```
 
 ## SAR Toolbox Request JSON File
 
 For Process 6, the path where the JSON request output will be saved.
 
-```-st /root/my_request.json```
+```-st /opt/my_request.json```
 
 ## Silent
 
