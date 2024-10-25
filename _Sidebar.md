@@ -17,7 +17,7 @@
 - [Process 5 - Download from .csv file](./Process-5)
 - [Process 6 - Order SAR Toolbox](./Process-6)
 
-### SAR Toolbox Ordering
+### SAR Toolbox JSON Request
 
 - [SAR Toolbox Request Example](./SAR-Toolbox-Request-Example)
 - [Method Parameters](./Method-Parameters)
