@@ -197,14 +197,49 @@ The process which the script will run. The options are:
 
 The input file with either an relative or absolute path.
 
-| Process | Input Description                                                                                                                                | Examples                                                                      |
-|---------|--------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| 1       | Input can be:<br>- An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).<br>- A WKT feature string. | `-i /opt/eodms-cli/aoi.geojson`<br>`-i "POLYGON ((-76.35 44.96, -75.25 44.96, -75.25 45.84, -76.35 45.84, -76.35 44.96))"` |
-| 2       | A CSV file from the EODMS UI.                                                                                                                    | `-i /opt/eodms-cli/eodms_ui_res.csv`                                          |
-| 3       | A single or set of Record IDs. Include the Collection ID at the start of IDs separated by a pipe. Separate collection's Ids with a comma.        | `-i "RCMImageProducts:7625368\|25654750,NAPL:3736869"`                        |
-| 4       | N/A
-| 5       | A CSV results file from a previous session of this script.                                                                                       | `-i /opt/eodms-cli/results/20241001_134424_Results.csv`                       |
-| 6       | A set of Record Ids or Order Keys starting with the Collection Id.                                                                               | `-i "RCMImageProducts:8538795\|8526252`<br>`-i "RCMImageProducts:RCM2_OK1373330_PK1530425_1_16M12_20210326_111202_HH_HV_GRD\|RCM2_OK1373330_PK1524695_1_16M17_20210321_225956_HH_HV_GRD"` |
+<table>
+	<tr>
+		<th>Process</th>
+		<th>Input Description</th>
+		<th>Examples</th>
+	</tr>
+	<tr>
+		<td rowspan=2>1</td>
+		<td rowspan=2>Input can be:<br>- An AOI, either a GML, KML, GeoJSON or Shapefile (GDAL Python package required to use a Shapefile).<br>- A WKT feature string.</td>
+		<td><code>-i /opt/eodms-cli/aoi.geojson</code></td>
+	</tr>
+	<tr>
+		<td><code>-i "POLYGON ((-76.35 44.96, -75.25 44.96, -75.25 45.84, -76.35 45.84, -76.35 44.96))"</code></td>
+	</tr>
+	<tr>
+		<td>2</td>
+		<td>A CSV file from the EODMS UI.</td>
+		<td><code>-i /opt/eodms-cli/eodms_ui_res.csv</code></td>
+	</tr>
+	<tr>
+		<td>3</td>
+		<td>A single or set of Record IDs. Include the Collection ID at the start of IDs separated by a pipe. Separate collection's Ids with a comma.</td>
+		<td><code>-i "RCMImageProducts:7625368|25654750,NAPL:3736869"</code></td>
+	</tr>
+	<tr>
+		<td>4</td>
+		<td>N/A</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>5</td>
+		<td>A CSV results file from a previous session of this script.</td>
+		<td><code>-i /opt/eodms-cli/results/20241001_134424_Results.csv</code></td>
+	</tr>
+	<tr>
+		<td rowspan=2>6</td>
+		<td rowspan=2>A set of Record Ids or Order Keys starting with the Collection Id.</td>
+		<td><code>-i "RCMImageProducts:8538795|8526252</code></td>
+	</tr>
+	<tr>
+		<td><code>-i "RCMImageProducts:RCM2_OK1373330_PK1530425_1_16M12_20210326_111202_HH_HV_GRD|</code><br><code>RCM2_OK1373330_PK1524695_1_16M17_20210321_225956_HH_HV_GRD"</code></td>
+	</tr>
+</table>
 
 ## Collections
 
