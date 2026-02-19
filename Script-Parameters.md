@@ -8,156 +8,154 @@ Here is a quick list of parameters for the script:
 			<b>Parameter</b>
 		</td>
 		<td style="text-align: center;">
-			<b>Flags&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b>
+			<b>Flags</b>
 		</td>
 		<td style="text-align: center;">
 			<b>Process</b>
 		</td>
-                <td style="text-align: center;">
+        <td style="text-align: center;">
 			<b>Required/Optional</b>
 		</td>
 		<td style="text-align: center;">
 			<b>Description</b>
 		</td>
 	</tr>
-        <tr>
+    <tr>
 		<td><a href="#configure">Configure</a></td>
 		<td><code>--configure</code></td>
 		<td>N/A</td>
-                <td>N/A</td>
+        <td>N/A</td>
 		<td>The parameter is run by itself to prompt the user to update options in the /~/.eodms/config.ini file.</td>
 	</tr>
 	<tr>
 		<td><a href="#username--password">Username</a></td>
 		<td><code>-u --username</code></td>
 		<td>All</td>
-                <td>Required</td>
+        <td>Required</td>
 		<td>The username of the EODMS account used for authentication. User will not be prompted if username in config.ini.</td>
 	</tr>
 	<tr>
 		<td><a href="#username--password">Password</a></td>
 		<td><code>-p --password</code></td>
 		<td>All</td>
-                <td>Required</td>
+    	<td>Required</td>
 		<td>The password of the EODMS account used for authentication. User will not be prompted if username in config.ini.</td>
 	</tr>
 	<tr>
 		<td><a href="#collections">Collections</a></td>
 		<td><code>-c --collections</code></td>
-		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
-                <td>Required</td>
+		<td><a href="Process-1">1</a></td>
+        <td>Required</td>
 		<td>The collection of the images being ordered (required).</td>
 	</tr>
 	<tr>
 		<td><a href="#process">Process</a></td>
 		<td><code>-r -prc --process</code></td>
 		<td>All</td>
-                <td>Optional (default: full)</td>
+        <td>Optional (default: full)</td>
 		<td>The type of process to run.</td>
 	</tr>
-        <tr>
+    <tr>
 		<td><a href="#input-file">Input File</a></td>
 		<td><code>-i --input_val</code></td>
 		<td>1-4</td>
-                <td>Optional (default: None)</td>
-		<td>The input file, either a geospatial file or a CSV file.</td>
+        <td>Optional (default: None)</td>
+		<td>For processes <a href="Process-1">1</a>, <a href="Process-2">2</a> and <a href="Process-4">4</a>: the input file, either a geospatial file or a CSV file.<br>For process <a href="Process-1">3</a>: a set of collections with Record Ids</td>
 	</tr>
 	<tr>
 		<td><a href="#filters">Filters</a></td>
 		<td><code>-f --filters</code></td>
-		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
-                <td>Optional (default: None)</td>
+		<td><a href="Process-1">1</a></td>
+        <td>Optional (default: None)</td>
 		<td>Used to set available filters to narrow image search results for ordering/downloading.</td>
 	</tr>
 	<tr>
 		<td><a href="#date-range">Date Range</a></td>
 		<td><code>-d --dates</code></td>
-		<td><a href="Process-1">1</a>, <a href="Process-4">4</a></td>
-                <td>Optional (default: None)</td>
+		<td><a href="Process-1">1</a></td>
+        <td>Optional (default: None)</td>
 		<td>The date range for the query.</td>
 	</tr>
 	<tr>
 		<td><a href="#maximums">Maximums</a></td>
 		<td><code>-m -max --maximum</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-2">2</a></td>
-                <td>Optional (default: None)</td>
-		<td>The maximum number of images to order and download and the maximum number of images per order.</td>
+        <td>Optional (default: None)</td>
+		<td>The maximum number of images to order and download.</td>
 	</tr>
 	<tr>
 		<td><a href="#priority-level">Priority Level</a></td>
 		<td><code>-l -pri --priority</code></td>
-		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a>, <a href="Process-5">5</a></td>
-                <td>Optional (default: Medium)</td>
+		<td><a href="Process-5">5</a></td>
+        <td>Optional (default: Medium)</td>
 		<td>The priority level for the orders.</td>
 	</tr>
 	<tr>
-		<td><a href="#output-geospatial-file">Output Geospatial File</a></td>
+		<td><a href="#output-geospatial-file">Output File</a></td>
 		<td><code>-o --output</code></td>
-		<td>All</td>
-                <td>Optional (default: None)</td>
-		<td>The output file path containing the results in a geospatial format.</td>
+		<!--<td>All</td>-->
+		<td>1-3</td>
+        <td>Optional (default: None)</td>
+		<td>The output file path containing the results.</td>
 	</tr>
 	<tr>
 		<td><a href="#aws">AWS</a></td>
 		<td><code>-a --aws</code></td>
-		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a>, <a href="Process-5">5</a></td>
-                <td>Optional (default: False)</td>
+		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a></td>
+        <td>Optional (default: False)</td>
 		<td>Determines whether to download from the Radarsat-1 Open Data Registry on AWS (only applies to Radarsat-1 imagery).</td>
 	</tr>
-        <tr>
+    <tr>
 		<td><a href="#overlap">Percentage Overlap</a></td>
 		<td><code>-ov --overlap</code></td>
-		<td><a href="Process-1">1</a>, <a href="Process-4">4</a>, <a href="Process-5">5</a></td>
-                <td>Optional (default: None)</td>
+		<td><a href="Process-1">1</a></td>
+        <td>Optional (default: None)</td>
 		<td>The minimum percentage of overlap between the AOI and images (if no AOI specified, this parameter is ignored).</td>
 	</tr>
-        <tr>
+    <tr>
 		<td><a href="#order-items">Order Items</a></td>
-		<td><code>-oid --orderitems</code></td>
-		<td><a href="Process-4">4</a></td>
-                <td>Optional (default: None)</td>
-		<td>A set of Order IDs and/or Order Item IDs.</td>
+		<td colspan=4>As of version 4.0.0, parameter has been removed.</td>
 	</tr>
-        <tr>
+    <tr>
 		<td><a href="#no-ordering">No Ordering</a></td>
 		<td><code>-nord --no_order</code></td>
 		<td><a href="Process-1">1</a>, <a href="Process-2">2</a>, <a href="Process-3">3</a></td>
-                <td>Optional (default: False)</td>
+        <td>Optional (default: False)</td>
 		<td>Determines whether ordering and downloading should occur or not.</td>
 	</tr>
 	<tr>
 		<td><a href="#downloads">Downloads</a></td>
 		<td><code>-dn --downloads</code></td>
 		<td>All</td>
-                <td>Optional (default: False)</td>
-		<td>Sets process to silent which suppresses all questions.</td>
+        <td>Optional (default: False)</td>
+		<td>Specifies where the download images should be saved (this is the only parameter available using the command-line and will not be prompted).</td>
 	</tr>
 	<tr>
 		<td><a href="#sar-toolbox-request-json-file">SAR Toolbox JSON Request File</a></td>
 		<td><code>-st --st_request</code></td>
-		<td>All</td>
-                <td>Optional (default: None)</td>
+		<td><a href="Process-5">5</a></td>
+        <td>Optional (default: None)</td>
 		<td>The path of a file containing the JSON request for a SAR Toolbox order.</td>
 	</tr>
 	<tr>
 		<td><a href="#silent">Silent</a></td>
 		<td><code>-s --silent</code></td>
 		<td>All</td>
-                <td>Optional (default: False)</td>
+        <td>Optional (default: False)</td>
 		<td>Sets process to silent which suppresses all questions.</td>
 	</tr>
 	<tr>
 		<td><a href="#version">Version</a></td>
 		<td><code>-v --version</code></td>
 		<td>N/A</td>
-                <td>Optional</td>
+        <td>Optional</td>
 		<td>Prints the version of the script.</td>
 	</tr>
 	<tr>
 		<td><a href="#help">Help</a></td>
 		<td><code>-h --help</code></td>
 		<td>N/A</td>
-                <td>Optional</td>
+        <td>Optional</td>
 		<td>Shows help for the eodms_orderdownload script.</td>
 	</tr>
 </table>
@@ -174,24 +172,23 @@ The username & password from an EODMS account.
 
 ```-u eodms_username -p eodms_password```
 
-> **NOTE**: Using either of these parameters will bypass the "username" and "password" values in the [/~/.eodms/config.ini file](Config).
+> **NOTE**: Using either of these parameters will bypass the "username" and "password" values in the [/~/.eodms/config.ini file](./Config).
 
 ## Process
 
 The process which the script will run. The options are:
 
-| Process                  | Description                                                                                                                        |
-|--------------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| ```full```               | Process 1 - Search, order & download images using an AOI.                                                                          |
-| ```order_csv```          | Process 2 - Order & download images using EODMS UI search results (CSV file).                                                      |
-| ```record_id```          | Process 3 - Orders and downloads a specified image or a list of specified images using the Record Ids.                             |
-| ```download_available``` | Process 4 - Downloads order items with status AVAILABLE_FOR_DOWNLOAD.                                                              |
-| ```download_results```   | Process 5 - Download existing orders using a CSV file from a previous order/download process (files found under "results" folder). |
-| ```order_st```           | Process 6 - Order and download SAR Toolbox image.                                                                                  |
+| Process                       | Description                                                                                            |
+|-------------------------------|--------------------------------------------------------------------------------------------------------|
+| ```full```                    | Process 1 - Search, order & download images using an AOI.                                              |
+| ```order_csv```               | Process 2 - Order & download images using EODMS UI search results (CSV file).                          |
+| ```record_id```               | Process 3 - Orders and downloads a specified image or a list of specified images using the Record Ids. |
+| ```download_restored_items``` | Process 4 - Download requests that have been restored.                                                 |
+| ```order_st```                | Process 5 - Order and download SAR Toolbox image (for authorized users only).                          |
 
 ### Syntax example 
 
-```-prc download_results```
+```-prc download_restored_items```
 
 ## Input File
 
@@ -223,13 +220,8 @@ The input file with either an relative or absolute path.
 	</tr>
 	<tr>
 		<td>4</td>
-		<td>N/A</td>
-		<td></td>
-	</tr>
-	<tr>
-		<td>5</td>
-		<td>A CSV results file from a previous session of this script.</td>
-		<td><code>-i /opt/eodms-cli/results/20241001_134424_Results.csv</code></td>
+		<td>A JSON file with images that previously had status <code>ItemsRestoring</code>.</td>
+		<td><code>-i /opt/eodms-cli/results/20260216_155955_ItemsRestoring.json</code></td>
 	</tr>
 	<tr>
 		<td rowspan=2>6</td>
@@ -414,30 +406,20 @@ For a date range, the format is YYYYMMDD and separated by a dash (ex: <code>2020
 
 ## Maximums
 
-The maximum number of images to order and download and the maximum number of images per order
-
-The two maximums are separated by a colon (\<total_orders\>:\<total_images_per_order\>).
+The maximum number of images to order and download.
 
 ### Syntax Examples
 
-```-max 20:10```: 
-
-- The total number of images that will be ordered overall is 20. These 20 images will be divided into 2 orders containing 10 items each.
-
 ```-max 150```:
 
-- Only 150 images will be ordered. The maximum number of items per order will be 100 as this is maximum set by the EODMS (so 2 orders will be submitted).
+- Only 150 images will be ordered and downloaded.
 
-```-max :5```:
+## Output File
 
-- No limit on orders will be set. Each order will be limited to 5 images.
+The output file parameter can either be:
 
-## Output Geospatial File
-
-The output geospatial file parameter can either be:
-
-- A path which will contain the results of the search in a geospatial format. Can be a relative path or an absolute path.
-- The file type, either ```geojson```, ```kml```, ```gml``` or ```shp```. The output file will be saved to the same location in the current folder in format ```<date>_outlines.<type>```.
+- A path which will contain the results of the search. Can be a relative path or an absolute path.
+- The file type, either ```csv``` for a list of images; ```geojson```, ```kml```, ```gml``` or ```shp``` for geospatial results. The output file will be saved to the same location in the current folder in format ```<date>_results.<type>``` or if the user specified a specific filename.
 
 ### Syntax Examples
 
@@ -467,11 +449,11 @@ The minimum percentage of overlap between AOI and images (if no AOI specified, t
 
 ## Order Items
 
-a set of Order IDs and/or Order Item IDs. This only applies to Process 4.
+(As of version 4.0.0, the eodms-cli no longer uses RAPI for ordering so this parameter has been removed).
 
-### Syntax Example
+~~Syntax Example~~
 
-```-oid "order:151873,151872|item:1706113,1706111"```
+~~-oid "order:151873,151872|item:1706113,1706111"~~
 
 ## No Ordering
 
@@ -512,21 +494,14 @@ Options:
   -p, --password TEXT        The password of the EODMS account used for
                              authentication.
   -prc, -r, --process TEXT   The type of process to run from this list of
-                             options: - full: {'name': 'Search, order and/or
-                             download', 'desc': 'Search, order and/or download
-                             images using an AOI and/or filters'} - order_csv:
-                             {'name': 'EODMS UI Ordering', 'desc': 'Order &
-                             download images using EODMS UI search results
-                             (CSV file)'} - record_id: {'name': 'Record IDs',
-                             'desc': 'Order and download a single or set of
-                             images using Record IDs'} - download_available:
-                             {'name': 'Download Available Order Items',
-                             'desc': 'Downloads order items with status
-                             AVAILABLE_FOR_DOWNLOAD'} - download_results:
-                             {'name': 'Download EODMS-CLI Results', 'desc':
-                             'Download existing orders using a CSV file from a
-                             previous order/download process (files found
-                             under "results" folder)'}
+                             options: 'full': Search, order and/or download
+                             images using an AOI and/or filters | 'order_csv':
+                             Order & download images using EODMS UI search
+                             results (CSV file) | 'record_id': Order and
+                             download a single or set of images using Record
+                             IDs | 'download_restored_items': Download
+                             requests that had status ItemsRestoring |
+                             'order_st': Submit order to the SAR Toolbox |
   -i, --input_val TEXT       An input file (can either be an AOI, a CSV file
                              exported from the EODMS UI), a WKT feature or a
                              set of Record IDs. Valid AOI formats are GeoJSON,
@@ -536,36 +511,29 @@ Options:
                              (separate multiple collections with a comma).
   -f, --filters TEXT         A list of filters for a specific collection.
   -d, --dates TEXT           The date ranges for the search.
-  -max, -m, --maximum TEXT   For Process 1 & 2, the maximum number of images
-                             to order and download and the maximum number of
-                             images per order, separated by a colon. For
-                             Process 4, a single value to specify the maximum
-                             number of images with status
-                             AVAILABLE_FOR_DOWNLOAD to download.
+  -max, -m, --maximum TEXT   For Process 1, the maximum number of images to
+                             order and download. If no_order is set to True,
+                             this parameter will set the maximum images for
+                             which to search.
   -pri, -l, --priority TEXT  The priority level of the order. One of "Low",
                              "Medium", "High" or "Urgent" (default "Medium").
-  -o, --output TEXT          The output file path containing the results in a
-                             geospatial format. The output parameter can be: -
-                             None (empty): No output will be created (a
-                             results CSV file will still be     created in the
-                             'results' folder) - GeoJSON: The output will be
-                             in the GeoJSON format     (use extension .geojson
-                             or .json) - KML: The output will be in KML format
-                             (use extension .kml) (requires GDAL
-                             Python package) - GML: The output will be in GML
-                             format (use extension .gml) (requires GDAL
-                             Python package) - Shapefile: The output will be
-                             ESRI Shapefile (requires GDAL Python package)
-                             (use extension .shp)
+  -o, --output TEXT          The output file path containing the results. The
+                             output parameter can be: None (empty): No output
+                             will be created | CSV: For a list of results (not
+                             geospatial) | GeoJSON: The output will be in the
+                             GeoJSON format (use extension .geojson or .json)
+                             | KML: The output will be in KML format (use
+                             extension .kml) (requires GDAL Python package) |
+                             GML: The output will be in GML format (use
+                             extension .gml) (requires GDAL Python package) |
+                             Shapefile: The output will be ESRI Shapefile
+                             (requires GDAL Python package) (use extension
+                             .shp)
   -a, --aws                  Determines whether to download from AWS (only
                              applies to Radarsat-1 imagery).
   -ov, --overlap TEXT        The minimum percentage of overlap between AOI and
                              images (if no AOI specified, this parameter is
                              ignored).
-  -oid, --orderitems TEXT    For Process 4, a set of Order IDs and/or Order
-                             Item IDs. This example specifies Order IDs and
-                             Order Item IDs:
-                             'order:151873,151872|item:1706113,1706111'
   -nord, --no_order          If set, no ordering and downloading will occur.
   -dn, --downloads TEXT      The path where the images will be downloaded.
                              Overrides the downloads parameter in the
@@ -580,38 +548,50 @@ Options:
 
 ## Syntax Examples
 
-### Order & download images using an AOI (Process 1)
+### Order & download images using an AOI with prompts (Process 1)
 
-<pre><code>python eodms_cli.py -i "C:\TEMP\aoi.geojson"</code></pre>
+<pre><code>python eodms_cli.py -i "test/files/NCR_AOI.geojson"</code></pre>
 
-### Order & download images using an EODMS search results CSV file (Option 2)
+Images that intersect the AOI will be downloaded to the "downloads" folder in the eodms-cli folder.
 
-<pre><code>python eodms_cli.py -i "C:\TEMP\Results.csv" -prc order_csv</code></pre>
+### Order & download images using an EODMS search results CSV file with prompts (Option 2)
 
-### Order & download RCM images within date range
+<pre><code>python eodms_cli.py -i "test/files/EODMS_Results.csv" -prc order_csv</code></pre>
 
-<pre><code>python eodms_cli.py -i "C:\TEMP\aoi.geojson" -d 20201019-20201119 -c RCM</code></pre>
+Images from the CSV file will be downloaded to the "downloads" folder.
 
-### Order & download only 2 images from search with priority level 'low' in silent mode
+### Order & download RCM images within date range and AOI with prompts
 
-<pre><code>python eodms_cli.py -u user -p passwrd -i "C:\TEMP\aoi.geojson" -max 2 -pri low -s</code></pre>
+<pre><code>python eodms_cli.py -i "test/files/NCR_AOI.geojson" -d 20201019-20201119 -c RCM</code></pre>
 
-### Order & download only 5 images with maximum number of images per order at 2
+RCM images that intersect the AOI and between October 19, 2020 and November 19, 2020 will be downloaded to the "downloads" folder.
 
-<pre><code>python eodms_cli.py -i "C:\TEMP\aoi.geojson" -max 5:2</code></pre>
+### Order & download only 2 images from search in silent mode
 
-### Download existing orders using CSV from a previous session in silent mode
+<pre><code>python eodms_cli.py -u user -p passwrd -c RCM -i "test/files/NCR_AOI.geojson" -max 2 -s</code></pre>
 
-<pre><code>python eodms_cli.py -u user -p passwrd -i "C:\eodms-cli\results\20201214_155904_Results.csv" -prc download_results -s</code></pre>
+2 RCM images that intersect the AOI will be downloaded to the "downloads" folder.
+
+### Order & download images after they are restored in silent mode
+
+<pre><code>python eodms_cli.py -u user -p passwrd -i test/files/20260216_155955_ItemsRestoring.json -prc download_restored_items -s</code></pre>
+
+If the images in the JSON file are `Available`, they will be downloaded to the "downloads" folder.
 
 ### Search for images acquired in the last 24 hours and save results to geospatial file
 
-<pre><code>python eodms_cli.py -c "RCM Image Products" -d "24 hours" -i C:\TEMP\aoi.geojson -nord -o C:\TEMP\results.geojson -s</code></pre>
+<pre><code>python eodms_cli.py -c "RCM Image Products" -d "24 hours" -i test/files/NCR_AOI.geojson -nord -o 24_hours_results.geojson -s</code></pre>
+
+Metadata and outlines for RCM images that intersect the AOI and were ingested in the last 24 hours will be saved to 24_hours_results.geojson.
 
 ### Search for RCM images with incidence angles less than or equal to 20 and Radarsat-1 images with no filters
 
-<pre><code>python eodms_cli.py -c "RCM Image Products","Radarsat1" -i C:\TEMP\aoi.geojson -f "RCM.INCIDENCE_ANGLE<=20" -nord -s</code></pre>
+<pre><code>python eodms_cli.py -c "RCM Image Products,Radarsat1" -i test/files/NCR_AOI.geojson -f "RCM.INCIDENCE_ANGLE<=20" -o geojson -nord -s</code></pre>
 
-### Search for RCM images with Order Keys containing OK number 1352580
+Metadata and outlines for RCM images with incidence angle of 20 or less and Radarsat-1 images that intersect the AOI will be saved to a geojson file &lt;datetime&gt;_outlines.geojson.
 
-<pre><code>python eodms_cli.py -c "RCM Image Products" -i C:\TEMP\aoi.geojson -f "ORDER_KEY LIKE %1352580%" -nord -s</code></pre>
+### Search for 15 RCM images with Order Keys containing OK number 1352580
+
+<pre><code>python eodms_cli.py -c "RCM Image Products" -f "ORDER_KEY LIKE %1352580%" -max 15 -o csv -nord -s</code></pre>
+
+Metadata for RCM images with Order Keys containing 1352580 will be saved to a geojson file &lt;datetime&gt;_results.csv.

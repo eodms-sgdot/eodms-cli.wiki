@@ -10,7 +10,9 @@ Start the script by running ```python eodms_cli.py``` in a command-prompt or ter
 
 Enter your username and password when prompted. 
 
-You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[/~/.eodms/config.ini file](Config-File#username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](Config-File#username), leaving the keys with equal signs, and the script will prompt you again.
+You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[/~/.eodms/config.ini file](./Config-File#username)" (the password is encrypted). 
+
+If you wish to replace the default username and password, use the `--configure` flag (see [Set Credentials](./Config-File#set-credentials)).
 
 ## Step 3 - Choose Process Option
 
@@ -32,7 +34,7 @@ The AOI file can be a GML, KML GeoJSON or Shapefile (Shapefiles require the GDAL
 
 ## Step 6 - Enter Search Filters
 
-Next, you'll be asked for the search filters for each collection you specified in step 4. See [Filters](Script-Parameters#filters) for more information on entering filters.
+Next, you'll be asked for the search filters for each collection you specified in step 4. See [Filters](./Script-Parameters#filters) for more information on entering filters.
 
 ## Step 7 - Enter Date Range
 
@@ -44,49 +46,42 @@ Enter the date range. If you want to search all years, leave blank.
 - The date range can also include a time, separated by a T (ex: ```20200701T153455-20200801T000545```). Make sure the time is in UTC.
 - Date format is ```yyyymmdd``` or ```yyyymmddThhmmss```.
 
-## Step 8 - Enter Output Geospatial File
+## Step 8 - Enter Output File
 
-Enter the relative or absolute path of the output geospatial file which will contain the images as polygons with metadata. Leave it blank for no output file.
+Enter the relative or absolute path of the output file which will contain the images as polygons or list with metadata. Leave it blank for no output file.
 
-The output file can be GeoJSON, KML, GML or Shapefile (requires GDAL Python package).
+The output file can be CSV (for only a list), GeoJSON, KML, GML or Shapefile (requires GDAL Python package).
 
-## Step 9 - Enter Total Images
+## Step 9 - Suppress Ordering
 
-Enter the total number of images you'd like to order/download (leave blank if you wish for no limit).
+Enter `yes` if you only want to return the results of the query and not actually order the images. If you choose to suppress ordering, step 10 will be skipped.
 
-## Step 10 - Enter Images Per Order
+## Step 10 - Enter Maximum Images
 
-Enter the total number of images you'd like for each order (leave blank for the maximum which is set to 100 by the EODMS).
-
-## Step 11 - Enter Order Priority
-
-Enter the priority level for the orders. Options are 'Low', 'Medium', 'High' and 'Urgent'. The default is 'Medium'.
+Enter the maximum number of images you'd like to order/download (leave blank if you wish for no limit).
 
 ## Processing
 
 ### Search
 
-Once the image search results are ready, the number of results will be shown and you'll be asked if you'd like to continue.
-	
-- This is due to the possible large number of images returned in the results.
-- If you chose to enter a total number of images in Step 7, this question will not be asked and ordering will commence.
+The process will first get a hit count from the RAPI based on the filters provided. 
+
+If no maximum number is specified (Step 10) and the hit count exceeds 1500, a warning will appear saying the RAPI will probably timeout and the user should enter filters to narrow down the results. The user will then be prompted if they would like to get the latest 1500 results from the RAPI.
+
+If a value was specified for maximum number of images (Step 10), the query sent to the RAPI will have the parameter `maxResults` set to maximum images.
 
 ### Order(s) Submitted
 
-Next, the orders will be submitted to the RAPI.
+Next, the orders will be submitted to the DDS API. The script will continue to check the order in the DDS using Item UUID based on an interval provided by the API request (`suggested_retry_interval`).
 
-Once the orders have been submitted, the script will continue to run until the images are ready for downloading (or if they fail) or until you press **Ctrl-C**.
+Some image requests will return with status `ItemsRestoring`. If this occurs, images will take about 12 hours to become available. The item will be added to a ItemsRestored.csv file in the "results" folder. The user can run [Process 4](./Process-4) with the ItemsRestored.csv file to download the restored images at a later time.
 
 ### Image(s) Download
 
-Once the images are ready for download, they will be downloaded to the "downloads" folder in a folder with the date and time the script was started (ex: "20201215_165428").
+Once the images are ready for download (status is `Available`), they will be downloaded to the "downloads" folder using the link provided by the DDS API request.
 	
-> **NOTE**: A different "downloads" folder can be set in the "[/~/.eodms/config.ini" file](Config-File).
-
-> **NOTE**: If the image file already exists in the download location, it will not be downloaded again.
+> **NOTE**: A different "downloads" folder can be set in the "[/~/.eodms/config.ini" file](./Config-File).
 
 ### Results
 
-When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Process 5](Process-5)).
-
-If you entered an output geospatial file in Step 8, the file should exist in the path you specified.
+If you entered an output file in Step 8, the file should exist in the path you specified.

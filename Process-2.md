@@ -18,7 +18,9 @@ Start the script by running ```python eodms_cli.py``` in a command-prompt or ter
 
 Enter your username and password when prompted. 
 
-You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[/~/.eodms/config.ini file](Config-File#username)" (the password is encrypted). If you wish to replace the default username and password, remove the values from the [configuration file](Config-File#username), leaving the keys with equal signs, and the script will prompt you again.
+You will be asked if you wish to store the username and password for a future session. If you choose yes, you will not be prompted for credentials in any future sessions. All credentials are stored in the "[/~/.eodms/config.ini file](./Config-File#username)" (the password is encrypted). 
+
+If you wish to replace the default username and password, use the `--configure` flag (see [Set Credentials](./Config-File#set-credentials)).
 
 ## Step 4 - Choose Process Option
 
@@ -30,19 +32,15 @@ You'll be asked to enter the relative or absolute path of the CSV file obtained 
 
 > **NOTE**: If you drag-and-dropped the file onto the batch file in Step 2, you will not be asked for the CSV file.
 
-## Step 6 - Enter Output Geospatial File
+## Step 6 - Enter Output File
 
-Enter the relative or absolute path of the output geospatial file which will contain the images as polygons with metadata. Leave it blank for no output file.
+Enter the relative or absolute path of the output file which will contain the images as polygons or list with metadata. Leave it blank for no output file.
 
-The output file can be GeoJSON, KML, GML or Shapefile (requires GDAL Python package).
+The output file can be CSV (for only a list), GeoJSON, KML, GML or Shapefile (requires GDAL Python package).
 
-## Step 7 - Enter Images Per Order
+## Step 7 - Suppress Ordering
 
-Enter the total number of images you'd like for each order (leave blank for the maximum which is set to 100 by the EODMS).
-
-## Step 8 - Enter Order Priority
-
-Enter the priority level for the orders. Options are 'Low', 'Medium', 'High' and 'Urgent'. The default is 'Medium'.
+Enter `yes` if you only want to return the results of the query and not actually order the images. If you choose to suppress ordering, step 10 will be skipped.
 
 ## Processing
 
@@ -52,20 +50,16 @@ The script will use the information from the CSV file to locate the proper image
 
 ### Order(s) Submitted
 
-Next, the orders will be submitted to the RAPI.
+Next, the orders will be submitted to the DDS API. The script will continue to check the order in the DDS using Item UUID based on an interval provided by the API request (`suggested_retry_interval`).
 
-Once the orders have been submitted, the script will continue to run until the images are ready for downloading (or if they fail) or until you press **Ctrl-C**.
+Some image requests will return with status `ItemsRestoring`. If this occurs, images will take about 12 hours to become available. The item will be added to a ItemsRestored.csv file in the "results" folder. The user can run [Process 4](./Process-4) with the ItemsRestored.csv file to download the restored images at a later time.
 
 ### Image(s) Download
 
-Once the images are ready for download, they will be downloaded to the "downloads" folder in a folder with the date and time the script was started (ex: "20201215_165428").
+Once the images are ready for download (status is `Available`), they will be downloaded to the "downloads" folder using the link provided by the DDS API request.
 	
-> **NOTE**: A different "downloads" folder can be set in the "[/~/.eodms/config.ini" file](Config-File#username).
-
-> **NOTE**: If the image file already exists in the download location, it will not be downloaded again.
+> **NOTE**: A different "downloads" folder can be set in the "[/~/.eodms/config.ini" file](./Config-File).
 
 ### Results
-
-When the script has finished all downloads, you can find a CSV file containing the information for the downloaded images. This CSV file can be used to download the images again (see [Process 5](Process-5)).
 
 If you entered an output geospatial file in Step 8, the file should exist in the path you specified.

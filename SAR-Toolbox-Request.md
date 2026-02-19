@@ -1,3 +1,5 @@
+> **NOTE**: Even though the eodms-cli has the option to submit SAR Toolbox requests, not all users have permission and will receive a validation error when submitting. Please contact the EODMS Team at eodms-sgdot@nrcan-rncan.gc.ca for more information.
+
 The eodms-cli provides prompt entry when submitting SAR Toolbox requests. The script converts the entries into a JSON request which is sent to the SAR Toolbox for ordering.
 
 However, you can also create your own JSON request and submit it using the `-st` flag of the eodms-cli. This section provides information on the JSON request.
@@ -166,7 +168,7 @@ The other method parameters (required or optional) are unique to each Method. Fo
 
 Finally, the last entry to add to the `vapRequest` is the `sequence` dictionary. This determines what order the various methods should be run in the SAR Toolbox.
 
-The sequence is important as some methods cannot be run before or after other methods (see [Process 6 - Method Sequence](https://github.com/eodms-sgdot/eodms-cli/wiki/Process-6#method-sequence))
+The sequence is important as some methods cannot be run before or after other methods (see [Process 5 - Method Sequence](./Process-5#method-sequence))
 
 Each `sequence` key should be `sequence_<sequence-counter>` while each `sequence` value should be the `LabelName` entries from the `methods`.
 

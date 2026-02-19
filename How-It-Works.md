@@ -1,27 +1,28 @@
-The **eodms_cli.py** script is used to search, order and download imagery from the EODMS using the REST API (RAPI) service.
+The **eodms_cli.py** script is used to search, order and download imagery from the EODMS using the REST API (RAPI) service and DDS API.
 
 ## Requirements
 
 ### Python
 
-The eodms_cli.py was designed using **Python 3.7** however it has been tested successfully in Python 3.6.10. Using a version prior to Python 3.6 is not recommended as the script will not work properly.
+The latest version (4.0.0) of eodms_cli.py are designed using **Python 3.10**.
 
 ### Python Packages
 
-| Package Name    | Use                                                       | URL                                       |
-|-----------------|-----------------------------------------------------------|-------------------------------------------|
-| py-eodms-rapi   | The EODMS RAPI Python package.                            | https://pypi.org/project/py-eodms-rapi/   |
-| Requests        | Used to access the RAPI URL.                              | https://pypi.org/project/requests/        |
-| dateparser      | Used to parse a date like "24 hours".                     | https://pypi.org/project/dateparser/      |
-| geomet          | Used to import WKT geometry text.                         | https://pypi.org/project/geomet/          |
-| click           | Used for the command-line input.                          | https://pypi.org/project/click/           |
-| shapely         | Used to determine the percentage of overlap with the AOI. | https://pypi.org/project/Shapely/         |
-| python-dateutil | Used to parse dates.                                      | https://pypi.org/project/python-dateutil/ |
-| tqdm            | Used to access the RAPI and download files.               | https://pypi.org/project/tqdm/            |
-| numpy           | Used to close polygons.                                   | https://pypi.org/project/numpy/           |
-| colorama        | Used to colourize the output text to terminal.            | https://pypi.org/project/colorama/        |
-| packaging       | Used to determine proper versions.                        | https://pypi.org/project/packaging/       |
-| GDAL            | (Optional) Only required when using AOI shapefiles.       | https://pypi.org/project/GDAL/            |
+| Package Name    | Use                                                       | URL                                         |
+|-----------------|-----------------------------------------------------------|---------------------------------------------|
+| py-eodms-rapi   | The EODMS RAPI Python package.                            | https://pypi.org/project/py-eodms-rapi/     |
+| py-eodms-dds    | The EODMS DDS API Python package.                         | https://github.com/eodms-sgdot/py-eodms-dds |
+| Requests        | Used to access the RAPI URL.                              | https://pypi.org/project/requests/          |
+| dateparser      | Used to parse a date like "24 hours".                     | https://pypi.org/project/dateparser/        |
+| geomet          | Used to import WKT geometry text.                         | https://pypi.org/project/geomet/            |
+| click           | Used for the command-line input.                          | https://pypi.org/project/click/             |
+| shapely         | Used to determine the percentage of overlap with the AOI. | https://pypi.org/project/Shapely/           |
+| python-dateutil | Used to parse dates.                                      | https://pypi.org/project/python-dateutil/   |
+| tqdm            | Used to access the RAPI and download files.               | https://pypi.org/project/tqdm/              |
+| numpy           | Used to close polygons.                                   | https://pypi.org/project/numpy/             |
+| colorama        | Used to colourize the output text to terminal.            | https://pypi.org/project/colorama/          |
+| packaging       | Used to determine proper versions.                        | https://pypi.org/project/packaging/         |
+| GDAL            | (Optional) Only required when using AOI shapefiles.       | https://pypi.org/project/GDAL/              |
 
 ## Processes
 
@@ -29,7 +30,7 @@ The script has 5 processes for ordering and downloading images:
 
 1. [Search, order & download images using an AOI and/or filters](Process-1)
 	
-	- This option runs the full process using an AOI and/or a set of filters: querying the RAPI, ordering and downloading images.
+	- This option runs the full process using an AOI and/or a set of filters: querying the RAPI, ordering and downloading images using the DDS API.
 	
 2. [Order & download images using EODMS UI search results](Process-2) (CSV file)
 	
@@ -37,19 +38,16 @@ The script has 5 processes for ordering and downloading images:
 	
 3. [Order and download a single or set of images using Record IDs](Process-3)
 
-4. [Downloads order items with status AVAILABLE_FOR_DOWNLOAD](Process-4)
+4. [Download requests that had status ItemsRestoring using ItemsRestored.csv file](Process-4)
 
-5. [Download existing orders using a CSV file from a previous order/download process](Process-5)
-
-6. [Order and download a SAR Toolbox request](Process-6)
+5. [Order and download a SAR Toolbox request](Process-5) (for authorized users only)
 
 ## Input File/AOI
 
 For an input, the script accepts one of the following:
 
-1. An **AOI file with a polygon** (Shapefile, GeoJSON, GML or KML) or an AOI polygon in WKT format (processes 1 & 3)
-2. A **CSV file** containing results **exported from the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html)** (process 2)
-3. A **CSV file** from a **previous session** (process 4).
+- An **AOI file with a polygon** (Shapefile, GeoJSON, GML or KML) or an AOI polygon in WKT format (processes 1 & 3).
+- A **CSV file** containing results **exported from the [EODMS UI](https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html)** (process 2).
 
 ## Other Parameters
 
@@ -57,7 +55,7 @@ The script contains other parameters which help to limit the scope of a search (
 
 1. You must provide at least 1 **collection**. However, you also have the choice to search multiple collections.
 2. You can specify a **date range** to narrow your search by a given time.
-3. You can also specify the **maximum number of images** you'd like to order/download as well as the **maximum number of order items per order**.
+3. You can also specify the **maximum number of images** you'd like to order/download.
 
 ## Query
 
@@ -67,18 +65,16 @@ If an **AOI file** is provided, the script will query the RAPI for any images, w
 
 If a **EODMS CSV file** is used, the script will extract the entries from the file and query the RAPI for the proper image information.
 
+The process will first get a hit count from the RAPI based on the filters provided.
+
+Next, it will get a list of items from the RAPI up to the **maximum number of images** specified.
+
+If no maximum number is specified and the hit count exceeds 1500, a warning will appear saying the RAPI will probably timeout and the user should enter filters to narrow down the results. The user will then be prompted if they would like to get the latest 1500 results from the RAPI.
+
 ## Order
 
-Once the RAPI returns search results, the script submits these images to the RAPI order service at https://www.eodms-sgdot.nrcan-rncan.gc.ca/wes/rapi/order (see [Wiki - Create/Send an Order](https://github.com/nrcan-eodms-sgdot-rncan/eodms-rapi-orderdownload/wiki/Directly-Accessing-the-EODMS-REST-API#createsend-an-order) for more info).
-
-If a **maximum number of images** was set, only the first set of images up to that number will be ordered. If no limit was set, all images from the search result will be ordered.
-
-If a **maximum number of order items per order** was specified, then each order will contain order items (images) up to this maximum. If no maximum was set, each order will contain 100 order items (this value is set by the EODMS).
+Once the RAPI returns search results, the script submits these images to the DDS API using the item endpoint (`https://www.eodms-sgdot.nrcan-rncan.gc.ca/dds/v1/item/{catalog}/{collection}/{item_uuid}`).
 
 ## Download
 
 Next, the script will download all the images as they become available for download.
-
-The script continually checks the RAPI every so often for the status of the order items. The more order items you have in your cart, the longer each check will take.
-
-Also, the items can take a while to become available so please be patient and let the script run until it has finished downloading the items. Once done, the script will either let you know the location of the images on your computer or it will let you know if and why the image downloads failed.
