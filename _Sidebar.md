@@ -15,6 +15,7 @@
 - [Process 3 - Order using Record Ids](./Process-3)
 - [Process 4 - Download restored items from a previous request](./Process-4)
 - [Process 5 - Order SAR Toolbox](./Process-5)
+- [Process 6 - Downloads item with status AVAILABLE_FOR_DOWNLOAD](./Process-6)
 
 ### SAR Toolbox JSON Request
 
