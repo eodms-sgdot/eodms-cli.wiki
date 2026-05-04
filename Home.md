@@ -17,10 +17,10 @@ The **eodms_cli** Python script provides a command-line interface to search, ord
 - [Process 3 - Order and download a single or set of images using Record IDs](./Process-3)
 - [Process 4 - Download requests that had status ItemsRestoring using ItemsRestored.csv file](./Process-4)
 - [Process 5 - Order & download a SAR Toolbox request](./Process-5) (for authorized users only)
+- [Process 6 - Downloads SAR Toolbox request order items with status AVAILABLE_FOR_DOWNLOAD](./Process-6)
 
 #### Deprecated After v4.0.0
 
-- [Deprecated Process 4 - Downloads order items with status AVAILABLE_FOR_DOWNLOAD](./Deprecated-Process-4)
 - [Deprecated Process 5 - Download existing orders using a CSV file from a previous order/download process](./Deprecated-Process-5)
 
 ### SAR Toolbox Ordering
